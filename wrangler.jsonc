@@ -3,6 +3,10 @@
   "name": "hakademi",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
+  "routes": [
+    { "pattern": "hakademi.org", "custom_domain": true },
+    { "pattern": "www.hakademi.org", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./public",
     "not_found_handling": "single-page-application"
