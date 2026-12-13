@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="tr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hakademi · TYT-AYT Biyoloji ve Matematik Özel Ders</title>
+<meta name="description" content="Yüksek Biyolog Halime Hoca ile TYT-AYT Biyoloji ve Matematik özel dersleri. 1 dakikada kendi çalışma planını çıkar, günün sorusunu ve mini testleri çöz, YKS netini hesapla.">
+<link rel="canonical" href="https://hakademi.org/">
+<meta name="theme-color" content="#0F3B2C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Hakademi">
+<meta property="og:title" content="Hakademi · TYT-AYT Biyoloji ve Matematik">
+<meta property="og:description" content="Yüksek Biyolog Halime Hoca ile ezberleme, anla. 1 dakikada çalışma planını çıkar, mini testleri çöz.">
+<meta property="og:url" content="https://hakademi.org/">
+<meta property="og:image" content="https://hakademi.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400;500;600;700&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.441.0/dist/umd/lucide.min.js"></script>
+<style>
+/* VOICE: sıcak ama ciddi bir öğretmen; tek kişinin kendi ders sitesi.
+   IDEA: öğretmenin defteri ve mikroskop lamı: beyaz sayfa, koyu yeşil mürekkep, kırmızı kalem notları, fosforlu kalem.
+   PICTURE: H&E boyalı hücre dokusu gösteren mikroskop görüş alanı, el yazısı oklarla etiketli; yanında matematik yapışkan notu.
+   COLOUR and TYPE: yaprak yeşili zemin bantları, beyaz sayfa, eozin pembesi kalem, limon fosforlu; Archivo (geniş) + Figtree + Caveat el yazısı. Bilinçli tek açık tema.
+   LAYOUT: tam genişlik bantlar, 1200px içerik; telefonda başlık → görsel → düğmeler, altta sekme çubuğu. */
+:root{
+  color-scheme:light;
+  --bg:#F7F9F5; --surface:#FFFFFF; --ink:#0F231B; --muted:#55665D; --line:#DCE5DF; --soft:#EEF3EF;
+  --navy:#0F3B2C; --navy-dark:#0A2A1F; --navy-2:#17533E; --on-navy:#FFFFFF;
+  --orange:#E0315F; --orange-soft:#FDE6EE; --emerald:#1E7A55; --emerald-soft:#E0F2E8;
+  --sky:#2C56B0; --sky-soft:#E5ECFA; --violet:#5A3E96; --danger:#C2412D; --danger-soft:#FBE5E0;
+  --hl:#E9F86B;
+  --f-display:"Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-body:"Figtree", "Segoe UI", Arial, sans-serif;
+  --f-hand:"Caveat", "Comic Sans MS", cursive;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{font-size:16px;scroll-padding-top:80px}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1rem;line-height:1.6;margin:0;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:70;background:var(--surface)}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:var(--f-display);font-stretch:108%;line-height:1.1;margin:0;text-wrap:balance;color:var(--ink);letter-spacing:-.01em}
+p{margin:0} a{color:inherit} img{max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hand{font-family:var(--f-hand);color:var(--orange);font-weight:700;line-height:1}
+.eyebrow{font-family:var(--f-hand);font-size:1.35rem;font-weight:700;color:var(--orange);line-height:1}
+.muted{color:var(--muted)} .mono{font-family:var(--f-mono)} .num{font-variant-numeric:tabular-nums}
+.stack{display:flex;flex-direction:column} .row{display:flex;align-items:center;flex-wrap:wrap} .spread{justify-content:space-between}
+.g4{gap:4px}.g8{gap:8px}.g12{gap:12px}.g16{gap:16px}.g20{gap:20px}
+mark.hl{background:linear-gradient(100deg,transparent 2%,var(--hl) 4%,var(--hl) 94%,transparent 97%);background-size:100% 55%;background-repeat:no-repeat;background-position:0 78%;color:inherit;padding:0 .08em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Üst çubuk */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;cursor:pointer;flex:none}
+.logo svg{width:40px;height:40px}
+.logo b{font-family:var(--f-display);font-stretch:125%;font-weight:900;font-size:1.3rem;letter-spacing:.02em;color:var(--navy)}
+.logo b i{font-style:normal;color:var(--orange)}
+.nav{display:flex;gap:2px;margin-left:12px}
+.nav button{background:none;border:0;padding:10px 12px;border-radius:999px;font-weight:600;font-size:.94rem;color:var(--muted);cursor:pointer;white-space:nowrap}
+.nav button:hover{color:var(--ink);background:var(--soft)}
+.nav button.active{color:var(--navy);background:var(--emerald-soft)}
+.top-acts{margin-left:auto;display:flex;gap:8px;align-items:center}
+.burger{display:none;border:1px solid var(--line);background:var(--surface);width:44px;height:44px;border-radius:12px;cursor:pointer;place-items:center}
+@media (max-width:1060px){.nav{display:none}.burger{display:grid}.top-acts .hide-m{display:none}}
+
+/* Düğmeler */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-family:var(--f-body);font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;transition:transform .12s, background .15s, box-shadow .15s;min-height:46px;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:18px;height:18px}
+.btn-orange{background:var(--orange);color:#fff;box-shadow:0 3px 0 #A81F45} .btn-orange:hover{background:#CC2652}
+.btn-navy{background:var(--navy);color:#fff;box-shadow:0 3px 0 #06180F} .btn-navy:hover{background:var(--navy-2)}
+.btn-emerald{background:var(--emerald);color:#fff;box-shadow:0 3px 0 #11543A}
+.btn-ghost{background:var(--surface);color:var(--navy);border:1.5px solid var(--navy)} .btn-ghost:hover{background:var(--emerald-soft)}
+.btn-white{background:#fff;color:var(--navy)}
+.btn-line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)} .btn-line:hover{background:rgba(255,255,255,.1)}
+.btn-sm{padding:8px 14px;font-size:.84rem;min-height:38px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.chip svg{width:14px;height:14px}
+
+/* HERO */
+.hero{background:var(--surface);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0 0 0 52%;background-image:linear-gradient(#E7EEE9 1px,transparent 1px),linear-gradient(90deg,#E7EEE9 1px,transparent 1px);background-size:26px 26px;pointer-events:none}
+.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center;padding-block:44px 52px}
+.hero-hi{font-size:clamp(1.6rem,3vw,2.1rem);transform:rotate(-2deg);display:inline-block}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5rem);font-weight:900;font-stretch:112%;line-height:.98;margin-top:14px;color:var(--navy)}
+.hero h1 .strike{position:relative;color:var(--muted);font-weight:700}
+.hero h1 .strike::after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:.12em;background:var(--orange);border-radius:4px;transform:rotate(-4deg)}
+.hero h1 .circled{position:relative;display:inline-block;padding:0 .12em}
+.hero h1 .circled svg{position:absolute;inset:-18% -10% -14% -10%;width:120%;height:132%;overflow:visible;pointer-events:none}
+.lead{font-size:1.12rem;color:#2D4038;max-width:520px;margin-top:22px;line-height:1.65}
+.hero-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-contact{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:.95rem;color:var(--muted)}
+.hero-contact span{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.hero-contact b{color:var(--ink);user-select:all;overflow-wrap:anywhere;font-weight:600}
+.hero-contact svg{width:17px;height:17px;color:var(--emerald);flex:none}
+.hero-pic{position:relative;min-width:0}
+.scope{width:100%;height:auto;display:block;filter:drop-shadow(0 22px 30px rgba(15,59,44,.18))}
+.scope .lbl{font-family:var(--f-hand);font-weight:700;font-size:30px;fill:var(--orange)}
+.sticky{position:absolute;left:-6px;bottom:4%;background:var(--hl);color:var(--navy);padding:14px 18px 16px;width:min(210px,44%);transform:rotate(-5deg);box-shadow:0 10px 22px rgba(15,35,27,.18);font-family:var(--f-hand);font-size:1.45rem;line-height:1.15}
+.sticky::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;transform:translateX(-50%) rotate(3deg);background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.05)}
+.sticky b{display:block;font-family:var(--f-body);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--navy-2);margin-bottom:4px}
+.slide-label{position:absolute;left:2%;top:0;background:#fff;border:1.5px solid var(--ink);padding:8px 12px;font-size:.78rem;line-height:1.35;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--ink)}
+.slide-label b{font-family:var(--f-display);font-stretch:120%;display:block;font-size:.9rem}
+@media (max-width:900px){.hero::before{display:none}.hero-in{grid-template-columns:1fr;padding-block:28px 0;gap:18px}.hero-pic{margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:16px 16px 26px;background-image:linear-gradient(#E7EEE9 1px,transparent 1px),linear-gradient(90deg,#E7EEE9 1px,transparent 1px);background-size:24px 24px;border-top:1px solid var(--line)}.sticky{position:relative;left:auto;bottom:auto;margin:4px 0 0 8px;font-size:1.25rem;width:auto;max-width:230px}.slide-label{font-size:.7rem;left:16px;top:10px}}
+
+/* Ders defteri bandı */
+.band-green{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.band-green::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:2px dashed rgba(255,255,255,.12)}
+.band-in{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:40px;padding-block:64px;align-items:start}
+.band-green h2{color:#fff;font-size:clamp(2rem,4.2vw,3.2rem);font-weight:900;line-height:1}
+.band-green .hand{color:var(--hl);font-size:1.6rem;display:block;margin-top:16px;transform:rotate(-2deg)}
+.band-green p.sub{color:rgba(255,255,255,.8);margin-top:16px;max-width:360px}
+@media (max-width:900px){.band-in{grid-template-columns:1fr;gap:24px;padding-block:44px}}
+.binder{background:#fff;color:var(--ink);border-radius:6px 18px 18px 18px;box-shadow:0 30px 60px rgba(0,0,0,.25);position:relative;min-width:0}
+.tabs{display:flex;gap:4px;padding:0 14px;transform:translateY(-100%);position:absolute;top:0;left:0;right:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;border-radius:12px 12px 0 0;padding:10px 16px 12px;font-family:var(--f-display);font-stretch:110%;font-weight:800;font-size:.9rem;color:#fff;cursor:pointer;opacity:.72;transform:translateY(5px);transition:transform .15s,opacity .15s}
+.tabs button[aria-selected="true"]{opacity:1;transform:none}
+.binder-body{padding:26px 26px 22px;background-image:linear-gradient(transparent 39px,#E3ECF7 40px);background-size:100% 40px;background-position:0 18px;border-radius:6px 18px 18px 18px;position:relative}
+.binder-body::before{content:"";position:absolute;left:70px;top:0;bottom:0;width:2px;background:#F4B8C8}
+.binder-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;padding-left:58px;margin-bottom:6px}
+.binder-head h3{font-size:1.5rem;font-weight:900;color:var(--navy)}
+.toc{list-style:none;margin:0;padding:0}
+.toc li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:14px;align-items:end;min-height:40px;padding-top:6px}
+.toc .no{font-family:var(--f-hand);font-weight:700;font-size:1.5rem;color:var(--orange);text-align:right;line-height:1.3}
+.toc .tt{font-weight:600;font-size:1.02rem;line-height:1.35;padding-bottom:6px;padding-left:16px}
+.toc .ut{font-size:.78rem;color:var(--muted);padding-bottom:9px;white-space:nowrap}
+.binder-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:18px 0 0 58px}
+.tabs .ls{display:none}
+@media (max-width:600px){.tabs .lf{display:none}.tabs .ls{display:inline}.binder-body{padding:20px 14px 18px}.binder-body::before{left:46px}.binder-head,.binder-foot{padding-left:40px}.toc .tt{padding-left:10px}.tabs{gap:3px;padding:0 8px}.tabs button{padding:9px 10px 11px}.toc li{grid-template-columns:24px minmax(0,1fr);gap:10px}.toc .ut{display:none}.tabs button{padding:9px 12px 11px;font-size:.8rem}}
+
+/* Hakkımda */
+.about-home{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center;padding-block:72px}
+@media (max-width:900px){.about-home{grid-template-columns:1fr;gap:28px;padding-block:48px}}
+.specimen{background:#fff;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--emerald);padding:0;transform:rotate(-1.5deg);max-width:460px;width:100%;justify-self:center}
+.specimen-top{display:flex;align-items:center;gap:14px;padding:18px 20px;border-bottom:2px solid var(--ink);background:var(--emerald-soft)}
+.specimen-top .mono-h{width:64px;height:64px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--f-display);font-stretch:125%;font-weight:900;font-size:1.8rem;flex:none;border:3px solid #fff;box-shadow:0 0 0 2px var(--ink)}
+.specimen-top b{font-family:var(--f-display);font-stretch:115%;font-weight:900;font-size:1.5rem;display:block;line-height:1.1}
+.specimen-top span{font-family:var(--f-hand);color:var(--orange);font-size:1.35rem;font-weight:700}
+.specimen dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr)}
+.specimen dt,.specimen dd{margin:0;padding:11px 20px;border-bottom:1px dashed #B9C8BF;font-size:.95rem}
+.specimen dt{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding-right:8px;align-self:center}
+.specimen dd{font-weight:600;overflow-wrap:anywhere}
+.specimen .last{border-bottom:0}
+.about-txt h2{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:900;color:var(--navy)}
+.about-txt p{font-size:1.06rem;color:#2D4038;margin-top:16px;max-width:560px}
+.about-txt .hand{font-size:1.5rem;display:inline-block;margin-top:18px;transform:rotate(-2deg)}
+
+/* Yol */
+.path{background:var(--surface);border-block:1px solid var(--line)}
+.path-in{padding-block:64px}
+.path-in h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:900;color:var(--navy)}
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;position:relative}
+.steps::before{content:"";position:absolute;left:8%;right:8%;top:34px;border-top:3px dashed #C7D6CC}
+.steps li{position:relative;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.steps .n{width:68px;height:68px;border-radius:50%;background:var(--bg);border:3px solid var(--navy);display:grid;place-items:center;font-family:var(--f-hand);font-weight:700;font-size:2.2rem;color:var(--orange);position:relative}
+.steps b{font-family:var(--f-display);font-stretch:110%;font-weight:800;font-size:1.2rem;color:var(--navy)}
+.steps p{color:var(--muted);max-width:300px}
+@media (max-width:760px){.steps{grid-template-columns:1fr;gap:22px}.steps::before{left:33px;right:auto;top:10px;bottom:10px;border-top:0;border-left:3px dashed #C7D6CC}.steps li{display:grid;grid-template-columns:68px minmax(0,1fr);gap:4px 16px}.steps li .n{grid-row:span 2}.steps li b{align-self:end}}
+
+/* Günün sorusu + pano */
+.duo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;padding-block:64px;align-items:start}
+@media (max-width:900px){.duo{grid-template-columns:1fr;padding-block:44px}}
+.qotd{background:#fff;border-radius:18px;border:1px solid var(--line);padding:26px;position:relative;box-shadow:0 14px 30px rgba(15,59,44,.07)}
+.qotd .hand{position:absolute;top:-16px;left:22px;background:var(--hl);padding:4px 12px;font-size:1.4rem;color:var(--navy);transform:rotate(-3deg)}
+.qotd h3{font-size:1.35rem;font-weight:800;color:var(--navy);margin-top:10px;line-height:1.3}
+.qotd .opts{margin-top:18px}
+.board{background:#fff;border-radius:18px;border:1px solid var(--line);padding:22px 24px}
+.board h3{font-size:1.3rem;font-weight:900;color:var(--navy);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.board h3 button{background:none;border:0;color:var(--orange);font-weight:700;font-size:.9rem;cursor:pointer;font-family:var(--f-body)}
+.small-note{font-size:.78rem;color:var(--muted);margin-top:10px}
+
+/* İletişim bandı */
+.call{background:var(--navy);color:#fff}
+.call-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:36px;align-items:center;padding-block:64px}
+.call .hand{color:var(--hl);font-size:1.7rem;display:block;transform:rotate(-2deg)}
+.call h2{color:#fff;font-size:clamp(2.2rem,5.6vw,4.2rem);font-weight:900;font-stretch:118%;margin-top:10px;line-height:1;user-select:all;font-variant-numeric:tabular-nums}
+.call .mail{font-size:clamp(1rem,2.4vw,1.35rem);margin-top:12px;color:rgba(255,255,255,.88);user-select:all;overflow-wrap:anywhere}
+.call-box{display:flex;flex-direction:column;gap:12px}
+@media (max-width:900px){.call-in{grid-template-columns:1fr;padding-block:44px}}
+footer.site{background:var(--navy-dark);color:rgba(255,255,255,.7);font-size:.86rem}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;padding-block:22px}
+footer.site nav{display:flex;flex-wrap:wrap;gap:4px 16px}
+footer.site nav button{background:none;border:0;color:rgba(255,255,255,.8);cursor:pointer;padding:4px 0;font-size:.86rem}
+footer.site nav button:hover{color:#fff}
+
+/* Duyuru öğeleri */
+.dated{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:12px 0;border:0;border-bottom:1px dashed #C9D6CE;background:none;text-align:left;cursor:pointer;width:100%}
+.dated:last-child{border-bottom:0}
+.dated:hover b{color:var(--orange)}
+.datebox{border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;text-align:center;background:#fff;align-self:start}
+.datebox .d,.datebox .m{display:block}
+.datebox .d{font-family:var(--f-display);font-stretch:112%;font-weight:900;font-size:1.3rem;color:var(--navy);line-height:1.5}
+.datebox .m{background:var(--navy);color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 0}
+.datebox.ev .m{background:var(--orange)}
+.dated b{font-family:var(--f-body);font-weight:700;font-size:.98rem;line-height:1.35;display:block}
+.dated small{color:var(--muted);font-size:.8rem;display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px}
+.dated small span{display:inline-flex;align-items:center;gap:4px}
+.dated small svg{width:13px;height:13px}
+
+/* Alt sayfalar */
+.page-banner{background:var(--navy);position:relative;overflow:hidden}
+.page-banner::before{content:"";position:absolute;right:-80px;top:-140px;width:360px;height:360px;border-radius:50%;border:2px dashed rgba(255,255,255,.14)}
+.page-banner .wrap{position:relative;padding-block:38px 34px}
+.page-banner .hand{color:var(--hl);font-size:1.4rem}
+.page-banner h1{color:#fff;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;margin-top:6px}
+.crumb{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.7);font-size:.84rem;margin-top:10px;flex-wrap:wrap}
+.crumb button{background:none;border:0;color:rgba(255,255,255,.9);cursor:pointer;padding:0;font-size:.84rem}
+.crumb button:hover{color:#fff;text-decoration:underline}
+.crumb svg{width:13px;height:13px}
+.page-body{padding-block:36px 56px}
+.with-side{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:980px){.with-side{grid-template-columns:1fr}.side{order:2}}
+.side{display:flex;flex-direction:column;gap:16px}
+.side-menu{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;padding:8px}
+.side-menu h4{font-family:var(--f-hand);color:var(--orange);font-size:1.4rem;font-weight:700;padding:6px 10px 8px;letter-spacing:0}
+.side-menu button{width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:11px 12px;font-weight:600;font-size:.95rem;cursor:pointer;display:flex;align-items:center;gap:10px}
+.side-menu button svg{width:17px;height:17px;color:var(--muted);flex:none}
+.side-menu button:hover{background:var(--soft)}
+.side-menu button.on{background:var(--emerald-soft);color:var(--navy)}
+.side-menu button.on svg{color:var(--emerald)}
+.side-contact{background:var(--navy);color:#fff;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.side-contact .hand{color:var(--hl);font-size:1.35rem}
+.side-contact .ph{font-family:var(--f-display);font-stretch:115%;font-weight:900;font-size:1.35rem;user-select:all}
+.side-contact .ml{font-size:.86rem;user-select:all;overflow-wrap:anywhere;opacity:.9}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;min-width:0}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr}}
+.section-head{display:flex;flex-direction:column;gap:6px;margin-bottom:22px;max-width:720px}
+.section-head h2{font-size:clamp(1.6rem,3vw,2.1rem);color:var(--navy);font-weight:900}
+.lvl-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.lvl-tabs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:.9rem;cursor:pointer;color:var(--muted);min-height:42px}
+.lvl-tabs button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.topics{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;counter-reset:t}
+.topics li{counter-increment:t;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);font-weight:700;color:var(--navy);font-size:1rem}
+.topics li::before{content:counter(t);font-family:var(--f-hand);font-size:1.7rem;color:var(--orange);text-align:center}
+@media (max-width:600px){.topics{grid-template-columns:1fr}}
+.facts{width:100%;border-collapse:collapse;font-size:.95rem}
+.facts th{text-align:left;width:36%;background:var(--soft);font-weight:700;color:var(--navy);padding:11px 14px;border:1px solid var(--line)}
+.facts td{padding:11px 14px;border:1px solid var(--line)}
+.table-wrap{overflow-x:auto}
+details.acc{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+details.acc+details.acc{margin-top:8px}
+details.acc summary{cursor:pointer;padding:13px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none;font-size:.95rem}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary svg{width:18px;height:18px;transition:transform .2s;flex:none;color:var(--orange)}
+details.acc[open] summary svg{transform:rotate(180deg)}
+details.acc ul{margin:0;padding:0 14px 14px 34px;font-size:.92rem;color:var(--muted)}
+.prose{max-width:66ch;display:flex;flex-direction:column;gap:12px;font-size:1.02rem}
+.course-top{display:flex;align-items:center;gap:14px}
+.course-ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none}
+.course-ic svg{width:22px;height:22px}
+.ic-bio{background:var(--emerald-soft);color:var(--emerald)} .ic-mat{background:var(--sky-soft);color:var(--sky)}
+
+/* Deneme alanı (testler, denklem aracı) */
+.lab-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.lab-tabs button{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-weight:700;font-size:.92rem;cursor:pointer;color:var(--muted);min-height:44px}
+.lab-tabs button svg{width:17px;height:17px}
+.lab-tabs button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px}
+@media (max-width:980px){.lab{grid-template-columns:1fr}}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:.84rem;font-weight:700;color:var(--muted)}
+.in{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font-size:16px;color:var(--ink);min-height:46px}
+.in:focus{outline:3px solid var(--emerald-soft);border-color:var(--emerald)}
+.coef{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.eq-display{font-family:var(--f-mono);font-size:1.1rem;padding:14px;border-radius:12px;background:var(--hl);text-align:center;overflow-x:auto;white-space:nowrap;color:var(--navy);font-weight:600}
+.sol-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:s}
+.sol-steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;counter-increment:s;font-size:.95rem}
+.sol-steps li::before{content:counter(s);font-family:var(--f-hand);font-weight:700;font-size:1.6rem;color:var(--orange);text-align:center;line-height:1}
+.sol-steps .m{font-family:var(--f-mono);font-size:.88rem;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-top:4px;overflow-x:auto;white-space:nowrap}
+.answer{padding:12px 14px;border-radius:12px;background:var(--emerald-soft);color:var(--emerald);font-weight:700;border-left:4px solid var(--emerald)}
+.answer.bad{background:var(--danger-soft);color:var(--danger);border-left-color:var(--danger)}
+canvas{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#fff}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap}
+.subtabs button{border:1.5px solid var(--line);background:#fff;padding:7px 12px;border-radius:999px;font-weight:700;font-size:.84rem;cursor:pointer;color:var(--muted);min-height:38px}
+.subtabs button[aria-pressed="true"]{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+.quiz{max-width:720px;margin:0 auto}
+.quiz-progress{height:8px;border-radius:999px;background:var(--soft);overflow:hidden}
+.quiz-progress span{display:block;height:100%;background:var(--emerald);transition:width .3s}
+.q-type{font-family:var(--f-hand);font-size:1.3rem;font-weight:700;color:var(--orange)}
+.q-text{font-family:var(--f-display);font-stretch:105%;font-size:1.3rem;font-weight:800;line-height:1.35;color:var(--navy)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{text-align:left;border:1.5px solid var(--line);background:#fff;padding:12px 14px;border-radius:14px;cursor:pointer;font-weight:600;display:flex;gap:12px;align-items:center;min-height:52px}
+.opt:hover:not(:disabled){border-color:var(--emerald);background:var(--emerald-soft)}
+.opt .k{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:.8rem;font-weight:700;flex:none}
+.opt.right{border-color:var(--emerald);background:var(--emerald-soft)}
+.opt.right .k{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+.opt.wrong{border-color:var(--danger);background:var(--danger-soft)}
+.opt:disabled{cursor:default}
+.feedback{border-radius:14px;padding:14px;display:flex;gap:10px}
+.feedback svg{flex:none;width:20px;height:20px;margin-top:2px}
+.feedback.ok{background:var(--emerald-soft);color:var(--emerald)}
+.feedback.no{background:var(--danger-soft);color:var(--danger)}
+.feedback p{color:var(--ink)}
+
+/* Form */
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.choice-grid{grid-template-columns:1fr}}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.choice span{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font-weight:600;font-size:.95rem;min-height:52px}
+.choice span svg{width:18px;height:18px;flex:none}
+.choice input:checked + span{border-color:var(--emerald);background:var(--emerald-soft);color:var(--navy)}
+.choice input:focus-visible + span{outline:3px solid var(--orange);outline-offset:2px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:520px){.form-grid{grid-template-columns:1fr}}
+.err-msg{color:var(--danger);font-size:.82rem;font-weight:600}
+.contact-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.contact-line .val{font-family:var(--f-body);font-size:1.02rem;font-weight:700;user-select:all;overflow-wrap:anywhere}
+
+/* Modal, toast, çekmece, sekme çubuğu */
+.overlay{position:fixed;inset:0;background:rgba(10,42,31,.55);z-index:90;display:grid;place-items:center;padding:16px;padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
+.modal{background:#fff;border-radius:20px;width:min(620px,100%);max-height:88vh;overflow:auto;padding:28px;position:relative}
+.modal .x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);cursor:pointer;display:grid;place-items:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:95;background:var(--ink);color:#fff;padding:14px 18px;border-radius:16px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);width:max-content;max-width:calc(100% - 32px);animation:up .3s ease}
+.toast svg{color:var(--hl);flex:none}
+@keyframes up{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.drawer-bg{position:fixed;inset:0;background:rgba(10,42,31,.5);z-index:85}
+.drawer{position:fixed;top:0;bottom:0;right:0;width:min(320px,86vw);background:#fff;z-index:86;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) env(safe-area-inset-right,0px) calc(16px + env(safe-area-inset-bottom,0px)) 0;animation:slide .22s ease}
+@keyframes slide{from{transform:translateX(100%)}to{transform:none}}
+.drawer .dh{display:flex;align-items:center;justify-content:space-between;padding:0 16px 12px}
+.drawer button.di{width:100%;text-align:left;background:none;border:0;padding:14px 20px;font-weight:700;font-family:var(--f-display);font-stretch:110%;font-size:1.05rem;cursor:pointer;display:flex;align-items:center;gap:12px;color:var(--navy)}
+.drawer button.di svg{width:19px;height:19px;color:var(--emerald)}
+.drawer button.sub{font-family:var(--f-body);font-weight:600;font-size:.94rem;padding:9px 20px 9px 52px;color:var(--muted)}
+.tabbar{display:none}
+@media (max-width:1060px){
+  .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:80;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+  .tabbar button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 8px;font-size:.7rem;font-weight:700;color:var(--muted);cursor:pointer}
+  .tabbar button svg{width:21px;height:21px}
+  .tabbar button.active{color:var(--navy)}
+  .tabbar button.active svg{color:var(--orange)}
+  body{padding-bottom:64px}
+  .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+}
+/* Ders vitrini, branş seçici, geri sayım */
+.duo-subj{display:flex;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.subj{display:flex;align-items:center;gap:12px;border:0;border-radius:18px;padding:12px 18px 12px 14px;cursor:pointer;color:#fff;text-align:left;min-height:60px;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .12s}
+.subj:hover{transform:translateY(-2px)}
+.subj svg{width:28px;height:28px;flex:none}
+.subj b{display:block;font-family:var(--f-display);font-stretch:112%;font-weight:900;font-size:1.25rem;line-height:1.1}
+.subj small{font-weight:600;opacity:.85;font-size:.82rem}
+.subj.bio{background:var(--emerald)} .subj.mat{background:var(--sky)}
+.plus{font-family:var(--f-hand);font-weight:700;font-size:2.2rem;color:var(--orange);line-height:1}
+.hero h1{font-size:clamp(3rem,7.4vw,5.8rem)}
+.player{margin:0;background:#0F231B;border-radius:22px;padding:12px;box-shadow:0 26px 50px rgba(15,35,27,.28);color:#fff;min-width:0;position:relative}
+.pl-top{display:flex;align-items:center;gap:8px;padding:2px 6px 10px;font-family:var(--f-hand);font-size:1.35rem;color:var(--hl)}
+.pl-rec{width:10px;height:10px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(224,49,95,.25);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.3}}
+.pl-badge{margin-left:auto;font-family:var(--f-body);font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px}
+.pl-badge.bio{background:var(--emerald)} .pl-badge.mat{background:var(--sky)}
+.pl-screen{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/11;max-width:100%;background:#fff}
+.pl-screen canvas{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;cursor:pointer}
+.pl-cap{padding:12px 6px 4px;display:flex;flex-direction:column;gap:2px;min-height:68px}
+.pl-cap b{font-family:var(--f-display);font-stretch:110%;font-weight:800;font-size:1.05rem}
+.pl-cap span{font-size:.92rem;color:rgba(255,255,255,.8)}
+.pl-bar{display:flex;align-items:center;gap:6px;padding:4px 4px 8px}
+.pl-btn{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.pl-btn svg{width:18px;height:18px}
+.pl-btn.main{width:46px;height:46px;background:var(--orange)}
+.pl-seg{flex:1;display:flex;gap:4px;min-width:0;margin-left:6px}
+.pl-seg i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+.pl-seg span{display:block;height:100%;width:0;background:var(--hl)}
+.pl-time{font-size:.8rem;color:rgba(255,255,255,.7);margin-left:6px;white-space:nowrap}
+.pl-chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 4px 4px}
+.pl-chips button{border:1.5px solid rgba(255,255,255,.2);background:transparent;color:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:.82rem;cursor:pointer;min-height:36px}
+.pl-chips button.bio[aria-pressed="true"]{background:var(--emerald);border-color:var(--emerald)}
+.pl-chips button.mat[aria-pressed="true"]{background:var(--sky);border-color:var(--sky)}
+@media (max-width:520px){.duo-subj{flex-wrap:nowrap;gap:6px}.subj{flex:1;min-width:0;padding:10px 10px;gap:8px}.subj svg{width:22px;height:22px}.subj b{font-size:1.02rem}.plus{font-size:1.6rem}}
+@media (max-width:900px){.player{margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)) + 8px)}.pl-time{display:none}}
+.countdown{background:var(--hl);color:var(--navy);border-block:2px solid var(--ink)}
+.cd-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 32px;align-items:center;padding-block:30px}
+.cd-l .hand{color:var(--orange);font-size:1.5rem}
+.cd-l h2{font-size:clamp(1.6rem,3.4vw,2.4rem);font-weight:900;color:var(--navy);margin-top:2px}
+.cd-l p{font-size:.95rem;margin-top:6px;font-weight:600}
+.cd-l small{font-weight:500;color:#3E5248}
+.cd-nums{display:flex;gap:10px}
+.cd-nums div{background:var(--navy);color:#fff;border-radius:14px;padding:10px 12px;min-width:76px;text-align:center;box-shadow:0 4px 0 #06180F}
+.cd-nums b{display:block;font-family:var(--f-display);font-stretch:112%;font-weight:900;font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.1}
+.cd-nums span{font-size:.74rem;font-weight:700;opacity:.8}
+.motto{grid-column:1/-1;font-size:1.6rem;color:var(--navy);min-height:1.2em}
+@media (max-width:760px){.cd-in{grid-template-columns:1fr}.cd-nums{gap:6px}.cd-nums div{min-width:0;flex:1;padding:8px 4px}}
+.mini-stats{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.mini-stats div{border:1.5px solid rgba(255,255,255,.25);border-radius:14px;padding:10px 14px}
+.mini-stats b{display:block;font-family:var(--f-display);font-weight:900;font-size:1.8rem;color:var(--hl);line-height:1.1}
+.mini-stats span{font-size:.84rem;color:rgba(255,255,255,.8)}
+.q-switch{display:inline-flex;gap:4px;background:var(--soft);border-radius:999px;padding:4px;margin-top:10px}
+.q-switch button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.86rem;cursor:pointer;color:var(--muted);min-height:36px}
+.q-switch button svg{width:15px;height:15px}
+.q-switch button[aria-selected="true"]{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.ic-matq{background:var(--sky-soft);color:var(--sky)}
+/* Konfeti, plan, kartlar, net */
+.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:120}
+.cd-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.cd-links .btn-ghost{background:transparent}
+.plan-sec{background:var(--surface);border-bottom:1px solid var(--line)}
+.plan-in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:44px;align-items:start;padding-block:72px}
+@media (max-width:900px){.plan-in{grid-template-columns:1fr;gap:26px;padding-block:48px}}
+.plan-l h2{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:900;color:var(--navy);margin-top:6px}
+.plan-l p{font-size:1.06rem;color:#2D4038;margin-top:16px}
+.plan-ul{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.plan-ul li{display:flex;gap:10px;align-items:center;font-weight:600}
+.plan-ul svg{width:20px;height:20px;color:var(--orange);flex:none}
+.planner{background:var(--bg);border:2px solid var(--ink);border-radius:20px;box-shadow:8px 8px 0 var(--hl);padding:24px;min-width:0}
+.pz-steps{display:flex;gap:6px;flex-wrap:wrap}
+.pz-steps span{font-size:.78rem;font-weight:700;padding:5px 10px;border-radius:999px;background:#fff;border:1.5px solid var(--line);color:var(--muted)}
+.pz-steps span.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.pz-steps span.ok{background:var(--emerald-soft);border-color:var(--emerald);color:var(--emerald)}
+.pz-body{margin-top:20px;min-height:220px}
+.pz-body h3{font-size:1.45rem;font-weight:900;color:var(--navy)}
+.pz-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:16px}
+.pz-opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pz-opts button{display:flex;align-items:center;gap:8px;justify-content:center;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px 10px;font-weight:700;font-size:.98rem;cursor:pointer;min-height:54px}
+.pz-opts button svg{width:19px;height:19px}
+.pz-opts button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.pz-opts button.bio[aria-pressed="true"]{background:var(--emerald);border-color:var(--emerald)}
+.pz-opts button.mat[aria-pressed="true"]{background:var(--sky);border-color:var(--sky)}
+.pz-err{color:var(--danger);font-weight:600;margin-top:10px}
+.pz-nets{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.pz-net{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.pz-net span{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.pz-net output{font-family:var(--f-display);font-weight:900;font-size:1.2rem;color:var(--orange);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--orange);height:28px}
+.pz-hours{display:flex;align-items:baseline;gap:10px;margin:18px 0 6px}
+.pz-hours output{font-family:var(--f-display);font-stretch:118%;font-weight:900;font-size:4rem;color:var(--navy);line-height:1}
+.pz-hours span{font-family:var(--f-hand);font-size:1.6rem;color:var(--orange);font-weight:700}
+.pz-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;padding-top:16px;border-top:1.5px dashed #C9D6CE}
+.pz-res-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.pz-res-head .hand{font-size:1.4rem}
+.pz-res-head h3{font-size:1.8rem;font-weight:900;color:var(--navy)}
+.pz-hbars{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.pz-hb{display:grid;grid-template-columns:120px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:.9rem;font-weight:600}
+.pz-hb i{height:12px;border-radius:999px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.pz-hb b{display:block;height:100%;border-radius:999px}
+.pz-hb b.bio{background:var(--emerald)} .pz-hb b.mat{background:var(--sky)}
+.pz-hb em{font-style:normal;text-align:right}
+.pz-tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;margin-top:16px}
+.pz-hint{display:none}
+.pz-m{scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.pz-m b{font-family:var(--f-hand);color:var(--orange);font-size:1.35rem;line-height:1}
+.pz-m.rev{background:var(--hl);border-color:var(--ink)}
+.pz-t{font-size:.82rem;font-weight:600;padding:6px 8px;border-radius:8px;background:var(--soft);line-height:1.3}
+.pz-t.bio{background:var(--emerald-soft);color:#14583D;border-left:3px solid var(--emerald)}
+.pz-t.mat{background:var(--sky-soft);color:#1F428B;border-left:3px solid var(--sky)}
+@media (max-width:600px){.pz-tl{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}.pz-m{flex:0 0 170px}.pz-hint{display:inline;font-size:1.2rem}.planner{padding:18px;box-shadow:5px 5px 0 var(--hl)}.pz-opts.two{grid-template-columns:1fr}.pz-hb{grid-template-columns:96px minmax(0,1fr) 48px;font-size:.82rem}.pz-m{flex-basis:170px}}
+.cards-sec{padding-block:64px;overflow:hidden}
+.cards-sec h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;color:var(--navy);margin-top:4px}
+.cards-sec.in-lab{padding-block:0}
+.deck{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 4px 18px;scrollbar-width:none;outline:none}
+.deck::-webkit-scrollbar{display:none}
+.fc{flex:0 0 min(270px,78vw);aspect-ratio:3/4;max-width:100%;scroll-snap-align:start;border:0;padding:0;background:none;cursor:pointer;perspective:900px;text-align:left}
+.fc-in{display:block;position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;border-radius:20px;padding:22px;display:flex;flex-direction:column;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid var(--ink)}
+.fc-f{color:#fff;justify-content:space-between;background-image:radial-gradient(rgba(255,255,255,.14) 1.4px,transparent 1.4px);background-size:16px 16px}
+.fc.bio .fc-f{background-color:var(--emerald)} .fc.mat .fc-f{background-color:var(--sky)}
+.fc:nth-child(odd) .fc-f{transform:rotate(-1deg)} .fc:nth-child(even) .fc-f{transform:rotate(1deg)}
+.fc-f small{font-weight:700;font-size:.8rem;opacity:.9}
+.fc-f b{font-family:var(--f-display);font-stretch:100%;font-weight:900;font-size:1.75rem;line-height:1.05;overflow-wrap:anywhere}
+.fc-f em{font-family:var(--f-hand);font-style:normal;font-size:1.3rem;color:var(--hl)}
+.fc-b{background:#fff;color:var(--ink);transform:rotateY(180deg);gap:12px;background-image:linear-gradient(transparent 31px,#E3ECF7 32px);background-size:100% 32px}
+.fc-b small{font-family:var(--f-hand);font-weight:700;font-size:1.5rem;color:var(--orange)}
+.fc-b span{font-size:1.05rem;line-height:2;font-weight:600}
+.deck-nav{display:flex;align-items:center;gap:14px;justify-content:center}
+.pl-btn.dark{background:var(--navy);color:#fff}
+.nets{display:flex;flex-direction:column;gap:10px}
+.net-row{display:grid;grid-template-columns:minmax(0,1.3fr) 90px 90px minmax(0,1fr);gap:12px;align-items:end;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.net-l{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;align-self:center}
+.net-l svg{width:24px;height:24px;grid-row:span 2}
+.net-row.bio .net-l svg{color:var(--emerald)} .net-row.mat .net-l svg{color:var(--sky)}
+.net-l small{color:var(--muted)}
+.net-out{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:baseline}
+.net-out b{font-family:var(--f-display);font-weight:900;font-size:2rem;color:var(--navy);line-height:1}
+.net-out span{font-family:var(--f-hand);color:var(--orange);font-size:1.3rem;font-weight:700}
+.net-out i{grid-column:1/-1;height:8px;border-radius:999px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.net-out em{display:block;height:100%;width:0;transition:width .3s}
+.net-row.bio em{background:var(--emerald)} .net-row.mat em{background:var(--sky)}
+.net-out small{grid-column:1/-1}
+@media (max-width:640px){.net-row{grid-template-columns:1fr 1fr}.net-l{grid-column:1/-1}.net-out{grid-column:1/-1}}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.tools button{display:flex;gap:12px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:14px;cursor:pointer;min-height:64px}
+.tools button:hover{border-color:var(--emerald);background:var(--emerald-soft)}
+.tools svg{width:24px;height:24px;color:var(--orange);flex:none}
+.tools b{display:block;font-size:.98rem}
+.tools small{color:var(--muted);font-size:.82rem}
+@media (max-width:520px){.tools{grid-template-columns:1fr}}
+.linkish{background:none;border:0;padding:0;color:var(--emerald);font-weight:700;text-decoration:underline;cursor:pointer;font-size:inherit}
+.prose-page{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.prose-page h2{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:900;color:var(--navy)}
+.prose-page h3{font-size:1.15rem;font-weight:800;color:var(--navy);margin-top:10px}
+.prose-page p,.prose-page li{font-size:1rem;line-height:1.7;max-width:70ch}
+.prose-page ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <button class="logo" data-go="anasayfa" aria-label="Hakademi ana sayfa">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#0F3B2C"/><path d="M24 8c8 0 15 6.5 15 15.5S32 40 24 40 9 33 9 23.5 16 8 24 8z" fill="#F6C6D6"/><circle cx="21" cy="24" r="7" fill="#5E449C"/><circle cx="23" cy="22" r="2.2" fill="#2E1F5E"/><ellipse cx="32" cy="17" rx="4" ry="2" transform="rotate(-30 32 17)" fill="#E0315F"/></svg>
+    <b>H<i>A</i>KADEMİ</b>
+  </button>
+  <nav class="nav" aria-label="Ana menü">
+    <button data-go="anasayfa" data-nav="anasayfa">Ana Sayfa</button>
+    <button data-go="egitimler" data-nav="egitimler">Dersler</button>
+    <button data-go="deneme" data-nav="deneme">Deneme Alanı</button>
+    <button data-go="hakkinda" data-nav="hakkinda" data-about="halime">Hakkımda</button>
+    <button data-go="iletisim" data-nav="iletisim">İletişim</button>
+  </nav>
+  <div class="top-acts">
+    <button class="btn btn-ghost btn-sm hide-m" id="planBtn"><i data-lucide="route"></i>Planını çıkar</button>
+    <button class="btn btn-orange btn-sm" data-go="iletisim">Ders Al</button>
+    <button class="burger" id="burger" aria-label="Menüyü aç"><i data-lucide="menu"></i></button>
+  </div>
+</div></header>
+
+<main id="app"></main>
+
+<footer class="site"><div class="wrap">
+  <span>© 2026 Hakademi · Halime Hoca, Yüksek Biyolog</span>
+  <nav aria-label="Alt bağlantılar"><button data-go="egitimler">Dersler</button><button data-go="deneme">Deneme Alanı</button><button data-go="gizlilik">Gizlilik ve KVKK</button><button data-go="iletisim">İletişim</button></nav>
+</div></footer>
+
+<nav class="tabbar" aria-label="Alt menü">
+  <button data-go="anasayfa" data-nav="anasayfa"><i data-lucide="house"></i>Ana Sayfa</button>
+  <button data-go="egitimler" data-nav="egitimler"><i data-lucide="book-open"></i>Dersler</button>
+  <button data-go="deneme" data-nav="deneme"><i data-lucide="flask-conical"></i>Deneme</button>
+  <button data-go="hakkinda" data-nav="hakkinda" data-about="halime"><i data-lucide="user-round"></i>Hakkımda</button>
+  <button data-go="iletisim" data-nav="iletisim"><i data-lucide="phone"></i>İletişim</button>
+</nav>
+
+<div id="drawerRoot"></div>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+<script>
+{
+/* ---------- Yardımcılar ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const icons = () => { try { window.lucide && lucide.createIcons(); } catch(e){} };
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('ha2_'+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('ha2_'+k, JSON.stringify(v)); }catch(e){} }
+};
+const PHONE = '0554 127 03 18';
+const MAIL = 'ozbalhalimekubra@gmail.com';
+const WA = 'https://wa.me/905541270318';
+const fmt = n => { if (!isFinite(n)) return '—'; const r = Math.round(n*1000)/1000; return String(r).replace('.', ','); };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let current = null, courseSel = 'bio', newsTab = 'haber', aboutTab = 'halime', slideTimer = null, labTab = 'bio', mathMode = 'parabol', prefill = [], prefillLevel = null;
+
+function toast(title, text){
+  const root = $('#toastRoot');
+  root.innerHTML = `<div class="toast" role="status"><i data-lucide="circle-check-big"></i><div><b>${title}</b><div style="font-size:13px;opacity:.85">${text}</div></div></div>`;
+  icons(); clearTimeout(toast._t); toast._t = setTimeout(() => root.innerHTML = '', 4200);
+}
+function openModal(html){
+  $('#modalRoot').innerHTML = `<div class="overlay" id="ov"><div class="modal" role="dialog" aria-modal="true"><button class="x" aria-label="Kapat" id="mx"><i data-lucide="x"></i></button>${html}</div></div>`;
+  icons();
+  $('#ov').addEventListener('click', e => { if (e.target.id === 'ov') closeModal(); });
+  $('#mx').addEventListener('click', closeModal);
+}
+function closeModal(){ $('#modalRoot').innerHTML = ''; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ closeModal(); closeDrawer(); } });
+async function copyText(btn, text, label){
+  try { await navigator.clipboard.writeText(text); toast(label+' kopyalandı', text); }
+  catch(e){ const el = btn.closest('.contact-line')?.querySelector('.val'); if (el){ const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } toast(label+' seçildi', 'Kopyalamak için basılı tutun veya Ctrl+C.'); }
+}
+
+/* ---------- Dersler ---------- */
+const COURSES = {
+  bio: { name:'Biyoloji', tag:'TYT · AYT', icon:'microscope', color:'var(--emerald)', bg:'var(--emerald)',
+    levels:{
+      'TYT':{ label:'TYT Biyoloji', topics:['Canlıların Ortak Özellikleri','Canlıların Yapısında Bulunan Bileşikler','Hücre','Alemler','Üreme','Genetik','Ekosistem']},
+      'AYT':{ label:'AYT Biyoloji', topics:['İnsan Fizyolojisi (Sistemler)','Embriyoloji','Genetik','Biyokimya (Kemosentez, Fotosentez, Enerji Üretimi, Hücresel Solunum)','Bitkiler','Ekoloji']}
+    }},
+  mat: { name:'Matematik', tag:'TYT · AYT', icon:'sigma', color:'var(--sky)', bg:'var(--sky)',
+    levels:{
+      'TYT':{ label:'TYT Matematik', topics:['Sayılar','Üslü ve Köklü İfadeler','Birinci Dereceden Denklemler, Eşitsizlikler','İkinci Dereceden Denklemler','Polinomlar','Önermeler','Kümeler','Geometri (TYT Konuları)']},
+      'AYT':{ label:'AYT Matematik', topics:['Trigonometri','Logaritma','Limit','Türev','İntegral','Geometri (AYT Konuları)','Mantık']}
+    }},
+
+};
+const CKEYS = ['bio','mat'];
+const levelPick = Object.assign({bio:'TYT', mat:'TYT'}, store.get('levels', {}));
+CKEYS.forEach(k => { if (!COURSES[k].levels[levelPick[k]]) levelPick[k] = Object.keys(COURSES[k].levels)[0]; });
+
+/* ---------- Yönlendirme ---------- */
+const VIEWS = ['anasayfa','egitimler','deneme','hakkinda','iletisim','gizlilik'];
+const TITLES = {egitimler:'Dersler', deneme:'Deneme Alanı', hakkinda:'Hakkımda', iletisim:'İletişim', gizlilik:'Gizlilik ve KVKK'};
+const NOTES = {egitimler:'konu konu, adım adım', deneme:'dersten önce kendini dene', hakkinda:'tanışalım', gizlilik:'verilerin hakkında', iletisim:'bir mesaj uzağındayım', panel:'ilerlemen burada'};
+const FOUR = [['bio','TYT'],['bio','AYT'],['mat','TYT'],['mat','AYT']];
+const TABC = {'bio-TYT':'#1E7A55','bio-AYT':'#0F3B2C','mat-TYT':'#2C56B0','mat-AYT':'#1D3D80'};
+const CIC = {'bio-TYT':'microscope','bio-AYT':'dna','mat-TYT':'sigma','mat-AYT':'function-square'};
+let binderSel = 'bio-TYT';
+function go(v){
+  if (!VIEWS.includes(v)) v = 'anasayfa';
+  if (location.hash.slice(1) !== v) { try { history.replaceState(null, '', '#'+v); } catch(e){} }
+  render(v);
+}
+function banner(v, sub){
+  return `<div class="page-banner"><div class="wrap"><span class="hand">${NOTES[v]||''}</span><h1>${sub||TITLES[v]}</h1><div class="crumb"><button data-go="anasayfa">Ana Sayfa</button><i data-lucide="chevron-right"></i>${sub?`<button data-go="${v}">${TITLES[v]}</button><i data-lucide="chevron-right"></i><span>${sub}</span>`:`<span>${TITLES[v]}</span>`}</div></div></div>`;
+}
+function sideContact(){
+  return `<div class="side-contact"><span class="hand">bana ulaş</span><span class="ph">${PHONE}</span><span class="ml">${MAIL}</span>
+    <div class="row g8" style="margin-top:8px"><a class="btn btn-emerald btn-sm" href="${WA}" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>WhatsApp</a><button class="btn btn-white btn-sm" data-go="iletisim">Başvuru</button></div></div>`;
+}
+function render(v){
+  current = v; closeModal();
+  let html;
+  if (v === 'anasayfa') html = vHome();
+  else if (v === 'egitimler') html = vCourses();
+  else if (v === 'hakkinda') html = vAbout();
+  else if (v === 'gizlilik') html = vPrivacy();
+  else html = banner(v) + `<div class="wrap page-body">${({deneme:vLab, iletisim:vContact})[v]()}</div>`;
+  $('#app').innerHTML = html;
+  $$('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === v));
+  icons();
+  ({anasayfa:bindHome, egitimler:bindCourse, deneme:bindLab, iletisim:bindContact}[v] || (()=>{}))();
+  window.scrollTo({top:0});
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go],[data-quote],[data-copy],[data-lab]');
+  if (!t) return;
+  const ds = t.dataset;
+  if (ds.course) { courseSel = ds.course; if (ds.lv) { levelPick[ds.course] = ds.lv; store.set('levels', levelPick); } }
+  if (ds.tab) labTab = ds.tab;
+  if (ds.news) newsTab = ds.news;
+  if (ds.about) aboutTab = ds.about;
+  closeDrawer();
+  if (ds.copy){ copyText(t, ds.copy === 'mail' ? MAIL : PHONE, ds.copy === 'mail' ? 'E-posta' : 'Numara'); return; }
+  if (ds.quote){ prefill = [ds.quote]; prefillLevel = ds.lvl || null; go('iletisim'); return; }
+  if (ds.lab){ labTab = ds.lab; go('deneme'); return; }
+  if (ds.go){ e.preventDefault(); go(ds.go); }
+});
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h !== current) render(VIEWS.includes(h)?h:'anasayfa'); });
+
+/* ---------- Ana sayfa ---------- */
+/* ---------- Ders vitrini (animasyonlu oynatıcı) ---------- */
+const SCENES = [
+  {k:'bio', tag:'Biyoloji · TYT', name:'Mitoz bölünme', chip:'Mitoz', caps:[[0,'İnterfaz: hücre bölünmeye hazırlanır, DNA eşlenir.'],[.25,'Metafaz: kromozomlar hücrenin ortasında dizilir.'],[.45,'Anafaz: kardeş kromatitler zıt kutuplara çekilir.'],[.68,'Telofaz ve sitokinez: iki yeni hücre oluşur.']]},
+  {k:'mat', tag:'Matematik · AYT', name:'Türev ve teğet', chip:'Türev', caps:[[0,'f(x) = 0,35x² − 2 parabolü çiziliyor.'],[.3,'Türev, bir noktadaki teğet doğrusunun eğimidir.'],[.86,'Tepe noktasında teğet yataydır: eğim 0.']]},
+  {k:'bio', tag:'Biyoloji · AYT', name:'DNA sarmalı', chip:'DNA', caps:[[0,'DNA iki iplikli bir sarmaldır.'],[.4,'Bazlar eşleşir: Adenin–Timin, Guanin–Sitozin.']]},
+  {k:'mat', tag:'Matematik · AYT', name:'Birim çember', chip:'Trigonometri', caps:[[0,'Birim çemberde nokta döndükçe açı büyür.'],[.35,'Noktanın yüksekliği sin θ değeridir.'],[.65,'Sinüs eğrisi bu yüksekliklerin grafiğidir.']]}
+];
+const DUR = 8000;
+const PL = {i:0, t:0, playing:true, last:0, raf:0, cv:null, ctx:null, W:0, H:0, cap:''};
+const clamp = (v,a=0,b=1) => Math.max(a, Math.min(b, v));
+const ease = v => v<.5 ? 2*v*v : 1-Math.pow(-2*v+2,2)/2;
+function plResize(){
+  const cv = PL.cv; if (!cv || !cv.isConnected) return;
+  const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio||1);
+  PL.W = r.width; PL.H = r.height; cv.width = Math.round(r.width*dpr); cv.height = Math.round(r.height*dpr);
+  PL.ctx = cv.getContext('2d'); PL.ctx.setTransform(dpr,0,0,dpr,0,0); plDraw();
+}
+function txt(c, s, x, y, size, color, align='center', weight=700, font='Figtree, Arial, sans-serif'){ c.font = `${weight} ${size}px ${font}`; c.fillStyle = color; c.textAlign = align; c.textBaseline = 'middle'; c.fillText(s, x, y); }
+function grid(c, W, H, col){ c.strokeStyle = col; c.lineWidth = 1; const g = Math.max(18, Math.round(W/22)); for (let x=g/2; x<W; x+=g){ c.beginPath(); c.moveTo(x,0); c.lineTo(x,H); c.stroke(); } for (let y=g/2; y<H; y+=g){ c.beginPath(); c.moveTo(0,y); c.lineTo(W,y); c.stroke(); } }
+function sceneMitoz(c, W, H, t){
+  c.fillStyle = '#FBE4EC'; c.fillRect(0,0,W,H);
+  c.fillStyle = 'rgba(169,70,111,.10)'; for (let i=0;i<40;i++){ const x = (i*97)%W, y = (i*61)%H; c.beginPath(); c.arc(x,y,3,0,7); c.fill(); }
+  const cx = W/2, cy = H*.52, R = Math.min(W*.24, H*.3);
+  const s = ease(clamp((t-.62)/.33)), d = R*.92*s, r = R*(1-.16*s);
+  const centers = d > .5 ? [cx-d, cx+d] : [cx];
+  c.strokeStyle = '#A9466F'; c.lineWidth = 6; centers.forEach(x => { c.beginPath(); c.ellipse(x, cy, r*1.08, r, 0, 0, 7); c.stroke(); });
+  c.fillStyle = '#F6C8D8'; centers.forEach(x => { c.beginPath(); c.ellipse(x, cy, r*1.08-3, r-3, 0, 0, 7); c.fill(); });
+  const nucA = 1 - clamp((t-.17)/.1);
+  if (nucA > 0){ c.globalAlpha = nucA; c.fillStyle = '#5E449C'; c.beginPath(); c.arc(cx, cy, R*.4, 0, 7); c.fill(); c.fillStyle = '#2E1F5E'; c.beginPath(); c.arc(cx+R*.08, cy-R*.06, R*.11, 0, 7); c.fill(); c.globalAlpha = 1; }
+  const sp = clamp((t-.2)/.08) * (1 - clamp((t-.72)/.08));
+  const sep = ease(clamp((t-.45)/.22)), ax = Math.max(R*.62*sep, d*.9);
+  if (sp > 0){ c.globalAlpha = sp*.55; c.strokeStyle = '#7A6BB0'; c.lineWidth = 1.5;
+    for (let i=0;i<4;i++){ const y = cy + (i-1.5)*R*.26; [-1,1].forEach(sg => { c.beginPath(); c.moveTo(cx + sg*R*.95, cy); c.lineTo(cx + sg*ax*.2, y); c.stroke(); }); }
+    c.globalAlpha = 1; }
+  const chA = clamp((t-.17)/.1) * (1 - clamp((t-.76)/.08));
+  if (chA > 0){ c.globalAlpha = chA; c.strokeStyle = '#4A2F8A'; c.lineWidth = 5; c.lineCap = 'round';
+    for (let i=0;i<4;i++){ const y = cy + (i-1.5)*R*.26, h = R*.1;
+      if (sep < .02){ c.beginPath(); c.moveTo(cx-h, y-h*.7); c.lineTo(cx+h, y+h*.7); c.moveTo(cx+h, y-h*.7); c.lineTo(cx-h, y+h*.7); c.stroke(); }
+      else [-1,1].forEach(sg => { const x = cx + sg*ax; c.beginPath(); c.moveTo(x - sg*h, y-h*.8); c.lineTo(x, y); c.lineTo(x - sg*h, y+h*.8); c.stroke(); }); }
+    c.globalAlpha = 1; }
+  const nn = clamp((t-.74)/.12);
+  if (nn > 0 && centers.length === 2){ centers.forEach(x => { c.fillStyle = '#5E449C'; c.beginPath(); c.arc(x, cy, R*.3*nn, 0, 7); c.fill(); }); }
+  const ph = t<.25?'İnterfaz':t<.45?'Metafaz':t<.68?'Anafaz':'Telofaz';
+  txt(c, ph, W/2, H*.12, Math.max(15, W*.04), '#A9466F', 'center', 700, 'Caveat, cursive');
+}
+function sceneTurev(c, W, H, t){
+  c.fillStyle = '#fff'; c.fillRect(0,0,W,H); grid(c, W, H, '#E3EAF8');
+  const X = x => W/2 + x*W/12, Y = y => H*.58 - y*H/11, f = x => .35*x*x - 2;
+  c.strokeStyle = '#8A9BC4'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, Y(0)); c.lineTo(W, Y(0)); c.moveTo(X(0), 0); c.lineTo(X(0), H); c.stroke();
+  const draw = ease(clamp(t/.3)), xe = -5.5 + 11*draw;
+  c.strokeStyle = '#2C56B0'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath();
+  for (let x=-5.5; x<=xe; x+=.05){ x === -5.5 ? c.moveTo(X(x), Y(f(x))) : c.lineTo(X(x), Y(f(x))); } c.stroke();
+  if (t > .3){
+    const u = clamp((t-.3)/.62), x0 = -4.2 + 4.2*ease(u) , y0 = f(x0), m = .7*x0;
+    const L = 2.2; c.strokeStyle = '#E0315F'; c.lineWidth = 3; c.beginPath(); c.moveTo(X(x0-L), Y(y0 - m*L)); c.lineTo(X(x0+L), Y(y0 + m*L)); c.stroke();
+    c.fillStyle = '#E0315F'; c.beginPath(); c.arc(X(x0), Y(y0), 7, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(X(x0), Y(y0), 3, 0, 7); c.fill();
+    const bw = Math.max(130, W*.3), bh = Math.max(54, H*.15), bx = W - bw - 14, by = 14;
+    c.fillStyle = '#E9F86B'; c.fillRect(bx, by, bw, bh);
+    txt(c, "f '(x) = 0,7x", bx + bw/2, by + bh*.33, Math.max(13, W*.032), '#0F231B', 'center', 700);
+    txt(c, 'eğim = ' + String((Math.round(m*100)/100)).replace('.',','), bx + bw/2, by + bh*.72, Math.max(13, W*.034), '#E0315F', 'center', 800);
+  }
+  txt(c, 'f(x) = 0,35x² − 2', 16, H - 22, Math.max(13, W*.032), '#2C56B0', 'left', 700);
+}
+function sceneDNA(c, W, H, t){
+  c.fillStyle = '#EAF6EF'; c.fillRect(0,0,W,H);
+  const cy = H*.5, A = H*.24, k = 2*Math.PI/(W*.55), ph = t*2*Math.PI*1.5, x0 = W*.06, x1 = W*.94;
+  const pairs = [['#E0315F','#2C56B0','A','T'],['#1E7A55','#F2A22B','G','C']];
+  let i = 0;
+  for (let x=x0; x<=x1; x+=W/26, i++){
+    const a = Math.sin(x*k + ph), y1 = cy + A*a, y2 = cy - A*a, p = pairs[(i*7)%3===0?1:0], front = Math.cos(x*k+ph) > 0;
+    c.globalAlpha = .35 + .65*Math.abs(Math.cos(x*k+ph));
+    c.lineWidth = 6; c.lineCap = 'round';
+    c.strokeStyle = front ? p[0] : p[1]; c.beginPath(); c.moveTo(x, y1); c.lineTo(x, cy); c.stroke();
+    c.strokeStyle = front ? p[1] : p[0]; c.beginPath(); c.moveTo(x, cy); c.lineTo(x, y2); c.stroke();
+  }
+  c.globalAlpha = 1;
+  [1,-1].forEach((sg, j) => { c.strokeStyle = j ? '#17533E' : '#0F3B2C'; c.lineWidth = 7; c.beginPath(); for (let x=x0; x<=x1; x+=3){ const y = cy + sg*A*Math.sin(x*k+ph); x===x0 ? c.moveTo(x,y) : c.lineTo(x,y); } c.stroke(); });
+  const lg = clamp((t-.35)/.1);
+  if (lg > 0){ c.globalAlpha = lg; const bw = Math.max(150, W*.36), bx = (W-bw)/2, by = H - 52;
+    c.fillStyle = '#fff'; c.fillRect(bx, by, bw, 36); c.strokeStyle = '#0F231B'; c.lineWidth = 1.5; c.strokeRect(bx, by, bw, 36);
+    txt(c, 'A – T     G – C', W/2, by + 18, Math.max(14, W*.035), '#0F231B', 'center', 800); c.globalAlpha = 1; }
+}
+function sceneCember(c, W, H, t){
+  c.fillStyle = '#fff'; c.fillRect(0,0,W,H); grid(c, W, H, '#E3EAF8');
+  const R = Math.min(W*.17, H*.3), cx = W*.24, cy = H*.52, th = t*2*Math.PI, wx0 = W*.48, wx1 = W*.94;
+  c.strokeStyle = '#8A9BC4'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(cx-R-14, cy); c.lineTo(wx1+6, cy); c.moveTo(cx, cy-R-14); c.lineTo(cx, cy+R+14); c.moveTo(wx0, cy-R-10); c.lineTo(wx0, cy+R+10); c.stroke();
+  c.strokeStyle = '#2C56B0'; c.lineWidth = 3; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.stroke();
+  const px = cx + R*Math.cos(th), py = cy - R*Math.sin(th);
+  c.fillStyle = 'rgba(224,49,95,.15)'; c.beginPath(); c.moveTo(cx,cy); c.arc(cx, cy, R*.32, 0, -th, true); c.closePath(); c.fill();
+  c.strokeStyle = '#0F231B'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(cx, cy); c.lineTo(px, py); c.stroke();
+  c.strokeStyle = '#E0315F'; c.lineWidth = 4; c.beginPath(); c.moveTo(px, cy); c.lineTo(px, py); c.stroke();
+  c.setLineDash([5,5]); c.strokeStyle = '#E0315F'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(px, py); c.lineTo(wx0 + (wx1-wx0)*t, py); c.stroke(); c.setLineDash([]);
+  c.strokeStyle = '#E0315F'; c.lineWidth = 4; c.beginPath();
+  for (let u=0; u<=t; u+=.005){ const x = wx0 + (wx1-wx0)*u, y = cy - R*Math.sin(u*2*Math.PI); u===0 ? c.moveTo(x,y) : c.lineTo(x,y); } c.stroke();
+  c.fillStyle = '#E0315F'; c.beginPath(); c.arc(px, py, 7, 0, 7); c.fill(); c.beginPath(); c.arc(wx0 + (wx1-wx0)*t, py, 6, 0, 7); c.fill();
+  const deg = Math.round(t*360);
+  txt(c, `θ = ${deg}°`, cx, cy + R + 34, Math.max(14, W*.036), '#0F231B', 'center', 800);
+  txt(c, `sin θ = ${String(Math.round(Math.sin(th)*100)/100).replace('.',',')}`, (wx0+wx1)/2, H*.1, Math.max(14, W*.036), '#E0315F', 'center', 800);
+}
+const SCENE_FN = [sceneMitoz, sceneTurev, sceneDNA, sceneCember];
+function plDraw(){
+  const c = PL.ctx; if (!c || !PL.W) return;
+  c.save(); SCENE_FN[PL.i](c, PL.W, PL.H, PL.t); c.restore();
+  const S = SCENES[PL.i]; let cap = S.caps[0][1]; S.caps.forEach(([a,s]) => { if (PL.t >= a) cap = s; });
+  if (cap !== PL.cap){ PL.cap = cap; const el = $('#plCap'); if (el) el.textContent = cap; }
+  $$('.pl-seg span').forEach((sp, j) => sp.style.width = (j < PL.i ? 100 : j === PL.i ? PL.t*100 : 0) + '%');
+  const tm = $('#plTime'); if (tm){ const sec = Math.floor(PL.t*DUR/1000); tm.textContent = `0:0${sec} / 0:0${DUR/1000}`; }
+}
+function plSet(i){
+  PL.i = (i + SCENES.length) % SCENES.length; PL.t = 0; PL.cap = '';
+  const S = SCENES[PL.i], b = $('#plBadge'), n = $('#plName');
+  if (b){ b.textContent = S.tag; b.className = 'pl-badge ' + S.k; } if (n) n.textContent = S.name;
+  $$('[data-sc]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.sc === PL.i));
+  plDraw();
+}
+function plLoop(ts){
+  if (!PL.cv || !PL.cv.isConnected){ PL.raf = 0; return; }
+  if (PL.playing){ const dt = PL.last ? ts - PL.last : 0; PL.t += dt / DUR; if (PL.t >= 1){ plSet(PL.i + 1); } plDraw(); }
+  PL.last = ts; PL.raf = requestAnimationFrame(plLoop);
+}
+function plToggle(on){
+  PL.playing = on === undefined ? !PL.playing : on; PL.last = 0;
+  const b = $('#plPlay'); if (b){ b.innerHTML = `<i data-lucide="${PL.playing?'pause':'play'}"></i>`; b.setAttribute('aria-label', PL.playing ? 'Duraklat' : 'Oynat'); icons(); }
+}
+let plRO = null;
+function plInit(){
+  PL.cv = $('#plCanvas'); if (!PL.cv) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (plRO) plRO.disconnect(); plRO = new ResizeObserver(plResize); plRO.observe(PL.cv);
+  plResize(); plSet(PL.i); if (reduce){ PL.t = .8; plDraw(); }
+  plToggle(!reduce);
+  $('#plPlay').onclick = () => plToggle();
+  $('#plPrev').onclick = () => plSet(PL.i - 1);
+  $('#plNext').onclick = () => plSet(PL.i + 1);
+  $$('[data-sc]').forEach(x => x.onclick = () => { plSet(+x.dataset.sc); plToggle(true); });
+  PL.cv.onclick = () => plToggle();
+  if (!PL.raf) PL.raf = requestAnimationFrame(plLoop);
+}
+
+/* ---------- Geri sayım ve motivasyon ---------- */
+const YKS = [['TYT','2027-06-19',[2027,5,19]],['AYT','2027-06-20',[2027,5,20]]];
+const MOTTO = ['Bugün bir konu, yarın bir net daha.','Formülü ezberleme; nereden geldiğini bil.','Hücreyi anlayan, sistemi anlar.','Yanlış yaptığın soru en iyi öğretmenindir.','Her gün biraz; haziranda büyük fark.','Grafiği çiz, soruyu gör.'];
+let cdTimer = null, mi = 0;
+function cdTick(){
+  const box = $('#cd'); if (!box){ clearInterval(cdTimer); return; }
+  const target = new Date(...YKS[0][2], 0, 0, 0), ms = Math.max(0, target - new Date());
+  const d = Math.floor(ms/864e5), h = Math.floor(ms/36e5)%24, m = Math.floor(ms/6e4)%60, s = Math.floor(ms/1e3)%60;
+  box.innerHTML = [[d,'gün'],[h,'saat'],[m,'dakika'],[s,'saniye']].map(([v,l])=>`<div><b class="num">${String(v).padStart(l==='gün'?3:2,'0')}</b><span>${l}</span></div>`).join('');
+}
+function cdInit(){
+  clearInterval(cdTimer); cdTick(); cdTimer = setInterval(() => { cdTick(); if (Math.floor(Date.now()/1000) % 6 === 0){ const el = $('#motto'); if (el){ mi = (mi+1) % MOTTO.length; el.textContent = MOTTO[mi]; } } }, 1000);
+}
+
+/* ---------- Konfeti ---------- */
+function confetti(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = document.createElement('canvas'); cv.className = 'confetti'; document.body.appendChild(cv);
+  const c = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio||1), W = innerWidth, H = innerHeight;
+  cv.width = W*dpr; cv.height = H*dpr; c.scale(dpr, dpr);
+  const cols = ['#E0315F','#E9F86B','#1E7A55','#2C56B0','#F6C8D8'];
+  const ps = Array.from({length:120}, () => ({x:W/2 + (Math.random()-.5)*W*.3, y:H*.35, vx:(Math.random()-.5)*12, vy:-Math.random()*12-4, r:Math.random()*6+4, c:cols[Math.floor(Math.random()*cols.length)], a:Math.random()*6, va:(Math.random()-.5)*.3}));
+  let f = 0;
+  (function tick(){
+    c.clearRect(0,0,W,H);
+    ps.forEach(p => { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; c.save(); c.translate(p.x,p.y); c.rotate(p.a); c.fillStyle = p.c; c.fillRect(-p.r/2, -p.r/4, p.r, p.r/2); c.restore(); });
+    if (++f < 150) requestAnimationFrame(tick); else cv.remove();
+  })();
+}
+
+/* ---------- Kavram kartları ---------- */
+const CARDS = [
+  ['bio','Hücre','Ribozom','Zarsız organeldir ve protein sentezler. Prokaryot ve ökaryot tüm hücrelerde bulunur.'],
+  ['mat','2. derece','Diskriminant','Δ = b² − 4ac. Δ > 0 ise iki farklı reel kök, Δ = 0 ise çakışık kök, Δ < 0 ise reel kök yoktur.'],
+  ['bio','Üreme','Mitoz','Bir hücreden kromozom sayısı aynı olan iki hücre oluşur: 2n → 2n.'],
+  ['mat','Logaritma','Logaritma','logₐ b = c ⇔ aᶜ = b. Çarpım kuralı: log(x·y) = log x + log y.'],
+  ['bio','Üreme','Mayoz','Kromozom sayısı yarıya iner: 2n → 4 tane n hücre. Gamet oluşumunda görülür.'],
+  ['mat','Türev','Türev kuralı','(xⁿ)′ = n·xⁿ⁻¹. Türev, bir noktadaki teğet doğrusunun eğimidir.'],
+  ['bio','Bileşikler','Enzim','Protein yapılı biyolojik katalizördür. Aktivasyon enerjisini düşürür, tepkimeden değişmeden çıkar.'],
+  ['mat','Trigonometri','sin²x + cos²x','Her x için sin²x + cos²x = 1.'],
+  ['bio','Biyokimya','Fotosentez','Işığa bağımlı tepkimeler tilakoit zarda, Calvin döngüsü stromada gerçekleşir.'],
+  ['mat','Kümeler','Alt küme sayısı','n elemanlı bir kümenin 2ⁿ alt kümesi vardır.'],
+  ['bio','Embriyoloji','Ektoderm','Sinir sistemi, duyu organları ve deri epiteli bu embriyonik tabakadan gelişir.'],
+  ['mat','Sınav','Net hesabı','Net = Doğru − Yanlış ÷ 4. Boş bırakılan soru netten düşmez.']
+];
+function cardsHTML(){
+  return `<div class="deck" id="deck" tabindex="0" aria-label="Kavram kartları, kaydırarak gez">${CARDS.map(([k,u,t,b],i)=>`
+    <button class="fc ${k}" data-fc="${i}" aria-label="${t} kartı, çevirmek için dokun">
+      <span class="fc-in"><span class="fc-f"><small>${k==='bio'?'Biyoloji':'Matematik'} · ${u}</small><b>${t}</b><em>çevirmek için dokun ↻</em></span>
+      <span class="fc-b"><small>${t}</small><span>${b}</span></span></span></button>`).join('')}</div>
+    <div class="deck-nav"><button class="pl-btn dark" id="dkPrev" aria-label="Önceki kart"><i data-lucide="arrow-left"></i></button><span class="hand" id="dkCount">1 / ${CARDS.length}</span><button class="pl-btn dark" id="dkNext" aria-label="Sonraki kart"><i data-lucide="arrow-right"></i></button></div>`;
+}
+function bindCards(){
+  const d = $('#deck'); if (!d) return;
+  $$('[data-fc]').forEach(b => b.onclick = () => b.classList.toggle('flip'));
+  const step = dir => { const w = d.querySelector('.fc').getBoundingClientRect().width + 14; d.scrollBy({left: dir*w, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
+  $('#dkPrev').onclick = () => step(-1); $('#dkNext').onclick = () => step(1);
+  d.addEventListener('keydown', e => { if (e.key === 'ArrowRight'){ e.preventDefault(); step(1); } if (e.key === 'ArrowLeft'){ e.preventDefault(); step(-1); } });
+  d.addEventListener('scroll', () => { const w = d.querySelector('.fc').getBoundingClientRect().width + 14; $('#dkCount').textContent = `${Math.min(CARDS.length, Math.round(d.scrollLeft / w) + 1)} / ${CARDS.length}`; }, {passive:true});
+}
+
+/* ---------- Plan sihirbazı ---------- */
+const PCOURSES = [['bio-TYT','TYT Biyoloji',6,'microscope'],['bio-AYT','AYT Biyoloji',13,'dna'],['mat-TYT','TYT Matematik',40,'sigma'],['mat-AYT','AYT Matematik',40,'function-square']];
+const GRADES = ['9. sınıf','10. sınıf','11. sınıf','12. sınıf','Mezun'];
+let PZ = Object.assign({step:0, grade:'12. sınıf', courses:['bio-TYT','mat-TYT'], nets:{'bio-TYT':2,'bio-AYT':3,'mat-TYT':12,'mat-AYT':6}, hours:8, done:false}, store.get('planner', {}));
+const pzSave = () => store.set('planner', PZ);
+function weeksLeft(){ const t = new Date(2027,5,19), n = new Date(); n.setHours(0,0,0,0); return Math.max(1, Math.floor((t - n) / (7*864e5))); }
+function buildPlan(){
+  const W = weeksLeft(), study = Math.max(2, W - 4), sel = PCOURSES.filter(c => PZ.courses.includes(c[0]));
+  const lists = sel.map(c => { const [k,lv] = c[0].split('-'); return COURSES[k].levels[lv].topics.map(t => ({c:c[0], k, t})); });
+  const order = []; const mx = Math.max(...lists.map(l=>l.length));
+  for (let i=0;i<mx;i++) lists.forEach(l => { if (l[i]) order.push(l[i]); });
+  const today = new Date(); today.setHours(0,0,0,0);
+  const months = new Map();
+  const key = d => d.toLocaleDateString('tr-TR',{month:'long', year:'numeric'});
+  order.forEach((o,i) => { const wk = Math.floor(i * study / order.length), d = new Date(today); d.setDate(d.getDate() + wk*7); const kk = key(d); if (!months.has(kk)) months.set(kk, []); months.get(kk).push(o); });
+  const rev = new Date(2027,5,19); rev.setDate(rev.getDate() - 28);
+  const gaps = sel.map(c => Math.max(.15, 1 - (PZ.nets[c[0]]||0) / c[2])), gs = gaps.reduce((a,b)=>a+b,0);
+  const hours = sel.map((c,i) => ({c, h: Math.max(.5, Math.round(PZ.hours * gaps[i] / gs * 2) / 2)}));
+  return {W, study, months:[...months.entries()], rev, hours, total:order.length};
+}
+function plannerHTML(){
+  const st = PZ.step, dots = ['Sınıf','Dersler','Netler','Süre'].map((l,i)=>`<span class="${i<st?'ok':i===st?'on':''}">${i+1}. ${l}</span>`).join('');
+  if (PZ.done) return planResultHTML();
+  let body = '';
+  if (st === 0) body = `<h3>Kaçıncı sınıftasın?</h3><div class="pz-opts">${GRADES.map(g=>`<button data-pg="${g}" aria-pressed="${PZ.grade===g}">${g}</button>`).join('')}</div>`;
+  if (st === 1) body = `<h3>Hangi derslerde plan istiyorsun?</h3><div class="pz-opts two">${PCOURSES.map(([v,l,,ic])=>`<button data-pc="${v}" aria-pressed="${PZ.courses.includes(v)}" class="${v.split('-')[0]}"><i data-lucide="${ic}"></i>${l}</button>`).join('')}</div><p class="pz-err" id="pzErr" hidden>En az bir ders seç.</p>`;
+  if (st === 2) body = `<h3>Denemelerde şu an kaç net yapıyorsun?</h3><p class="muted" style="margin-top:4px">Tahmini yazman yeterli. Bilmiyorsan olduğu gibi bırak.</p><div class="pz-nets">${PCOURSES.filter(c=>PZ.courses.includes(c[0])).map(([v,l,mx])=>`<label class="pz-net"><span><b>${l}</b><output id="o_${v}">${PZ.nets[v]} / ${mx}</output></span><input type="range" min="0" max="${mx}" step="1" value="${PZ.nets[v]}" data-pn="${v}" data-mx="${mx}" id="r_${v}"></label>`).join('')}</div>`;
+  if (st === 3) body = `<h3>Haftada kaç saat çalışabilirsin?</h3><p class="muted" style="margin-top:4px">Sadece biyoloji ve matematik için ayıracağın süre.</p><div class="pz-hours"><output id="pzH">${PZ.hours}</output><span>saat / hafta</span></div><input class="pz-range" type="range" min="2" max="24" step="1" value="${PZ.hours}" id="pzHours" aria-label="Haftalık saat">`;
+  return `<div class="pz-steps">${dots}</div><div class="pz-body">${body}</div>
+    <div class="pz-foot">${st>0?'<button class="btn btn-ghost btn-sm" id="pzBack"><i data-lucide="arrow-left"></i>Geri</button>':'<span></span>'}<button class="btn btn-orange" id="pzNext">${st===3?'Planımı çıkar':'Devam'}<i data-lucide="arrow-right"></i></button></div>`;
+}
+function planResultHTML(){
+  const P = buildPlan(), revM = P.rev.toLocaleDateString('tr-TR',{day:'numeric',month:'long'});
+  return `<div class="pz-res-head"><div><span class="hand">taslak planın hazır</span><h3>TYT’ye ${P.W} hafta var</h3><p class="muted">${PZ.grade} · ${P.total} ünite · haftada ${PZ.hours} saat</p></div><button class="btn btn-ghost btn-sm" id="pzRedo"><i data-lucide="rotate-ccw"></i>Yeniden</button></div>
+    <div class="pz-hbars">${P.hours.map(({c,h})=>`<div class="pz-hb"><span>${c[1]}</span><i><b class="${c[0].split('-')[0]}" style="width:${Math.min(100, h/PZ.hours*100)}%"></b></i><em class="num">${String(h).replace('.',',')} sa</em></div>`).join('')}</div>
+    <p class="small-note" style="margin-top:6px">Netin düşük olan derse daha fazla saat ayrıldı. <span class="hand pz-hint">aylar için kaydır →</span></p>
+    <div class="pz-tl">${P.months.map(([m,ts])=>`<div class="pz-m"><b>${m}</b>${ts.map(o=>`<span class="pz-t ${o.k}">${o.t}</span>`).join('')}</div>`).join('')}<div class="pz-m rev"><b>${revM} sonrası</b><span class="pz-t">Genel tekrar</span><span class="pz-t">Deneme sınavları</span><span class="pz-t">Eksik konu kapatma</span></div></div>
+    <p class="small-note">Bu plan verdiğin bilgilere göre otomatik çıkarılmış bir taslaktır. Kesin planı ilk görüşmede birlikte yaparız.</p>
+    <div class="row g8" style="margin-top:14px"><a class="btn btn-emerald" id="pzWa" href="#" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>Planı Halime Hoca’ya gönder</a><button class="btn btn-ghost" data-go="iletisim"><i data-lucide="send"></i>Başvuru formu</button></div>`;
+}
+function bindPlanner(){
+  const box = $('#planner'); if (!box) return;
+  const redraw = () => { box.innerHTML = plannerHTML(); icons(); bindPlanner(); };
+  $$('[data-pg]').forEach(b => b.onclick = () => { PZ.grade = b.dataset.pg; if (['9. sınıf','10. sınıf'].includes(PZ.grade)){ PZ.courses = PZ.courses.filter(c=>c.endsWith('TYT')); if (!PZ.courses.length) PZ.courses = ['bio-TYT','mat-TYT']; } pzSave(); redraw(); });
+  $$('[data-pc]').forEach(b => b.onclick = () => { const v = b.dataset.pc; PZ.courses = PZ.courses.includes(v) ? PZ.courses.filter(x=>x!==v) : [...PZ.courses, v]; pzSave(); redraw(); });
+  $$('[data-pn]').forEach(r => r.oninput = () => { PZ.nets[r.dataset.pn] = +r.value; $('#o_'+r.dataset.pn).textContent = `${r.value} / ${r.dataset.mx}`; pzSave(); });
+  const hr = $('#pzHours'); if (hr) hr.oninput = () => { PZ.hours = +hr.value; $('#pzH').textContent = hr.value; pzSave(); };
+  const nx = $('#pzNext'); if (nx) nx.onclick = () => {
+    if (PZ.step === 1 && !PZ.courses.length){ $('#pzErr').hidden = false; return; }
+    if (PZ.step < 3) PZ.step++; else { PZ.done = true; confetti(); }
+    pzSave(); redraw(); };
+  const bk = $('#pzBack'); if (bk) bk.onclick = () => { PZ.step--; pzSave(); redraw(); };
+  const rd = $('#pzRedo'); if (rd) rd.onclick = () => { PZ.done = false; PZ.step = 0; pzSave(); redraw(); };
+  const wa = $('#pzWa'); if (wa){ const P = buildPlan();
+    const text = `Merhaba Halime Hoca, Hakademi sitesinde taslak çalışma planımı çıkardım:\n• Sınıf: ${PZ.grade}\n• Dersler: ${P.hours.map(({c,h})=>`${c[1]} (şu an ${PZ.nets[c[0]]}/${c[2]} net, haftada ${h} saat)`).join(', ')}\n• Haftalık süre: ${PZ.hours} saat\n• TYT’ye ${P.W} hafta var.\nBu plan üzerinden görüşmek istiyorum.`;
+    wa.href = `${WA}?text=${encodeURIComponent(text)}`; }
+}
+
+/* ---------- Net hesaplayıcı ---------- */
+let NETS = Object.assign({'bio-TYT':[4,1],'mat-TYT':[22,6],'bio-AYT':[7,2],'mat-AYT':[15,5]}, store.get('nets', {}));
+function netHTML(){
+  return `<div class="card stack g16" style="max-width:820px;margin:0 auto">
+    <div class="row spread g8"><div><span class="q-type">YKS net hesaplayıcı</span><h3 style="font-size:1.4rem;color:var(--navy);font-weight:900">Doğru ve yanlışını yaz, netin hazır</h3></div><span class="chip">Net = D − Y ÷ 4</span></div>
+    <div class="nets">${PCOURSES.map(([v,l,mx,ic])=>{ const [d,y] = NETS[v]; return `<div class="net-row ${v.split('-')[0]}" data-nr="${v}">
+      <div class="net-l"><i data-lucide="${ic}"></i><b>${l}</b><small>${mx} soru</small></div>
+      <label class="f">Doğru<input class="in" type="number" min="0" max="${mx}" value="${d}" data-nd="${v}" id="nd_${v}"></label>
+      <label class="f">Yanlış<input class="in" type="number" min="0" max="${mx}" value="${y}" data-ny="${v}" id="ny_${v}"></label>
+      <div class="net-out"><b class="num" id="nn_${v}">0</b><span>net</span><i><em id="nb_${v}"></em></i><small class="err-msg" id="ne_${v}" hidden></small></div></div>`; }).join('')}</div>
+    <p class="small-note">Soru sayıları: TYT Fen içinde Biyoloji 6, TYT Temel Matematik 40, AYT Fen içinde Biyoloji 13, AYT Matematik 40.</p>
+  </div>`;
+}
+function bindNet(){
+  const calc = v => { const mx = PCOURSES.find(c=>c[0]===v)[2]; let d = Math.max(0, +$('#nd_'+v).value || 0), y = Math.max(0, +$('#ny_'+v).value || 0);
+    const err = $('#ne_'+v); if (d + y > mx){ err.hidden = false; err.textContent = `Doğru + yanlış en fazla ${mx} olabilir.`; } else err.hidden = true;
+    const n = Math.max(0, d - y/4); NETS[v] = [d,y]; store.set('nets', NETS);
+    $('#nn_'+v).textContent = String(Math.round(n*100)/100).replace('.',','); $('#nb_'+v).style.width = Math.min(100, n/mx*100) + '%'; };
+  PCOURSES.forEach(([v]) => { calc(v); $('#nd_'+v).oninput = () => calc(v); $('#ny_'+v).oninput = () => calc(v); });
+}
+
+/* ---------- Ana sayfa ---------- */
+function vHome(){
+  return `
+  <section class="hero"><div class="wrap hero-in">
+    <div>
+      <span class="hand hero-hi">Merhaba, ben Halime Hoca</span>
+      <h1><span class="strike">Ezberleme</span>,<br><span class="circled">anla.<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 60 C 10 22, 118 4, 182 28 C 206 42, 184 90, 100 92 C 38 94, 6 76, 26 40" fill="none" stroke="#E0315F" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></h1>
+      <div class="duo-subj">
+        <button class="subj bio" data-go="egitimler" data-course="bio" data-lv="TYT"><i data-lucide="microscope"></i><span><b>Biyoloji</b><small>TYT · AYT</small></span></button>
+        <span class="plus" aria-hidden="true">+</span>
+        <button class="subj mat" data-go="egitimler" data-course="mat" data-lv="TYT"><i data-lucide="sigma"></i><span><b>Matematik</b><small>TYT · AYT</small></span></button>
+      </div>
+      <p class="lead">Yüksek Biyolog olarak TYT ve AYT’de hem Biyoloji hem Matematik dersleri veriyorum. Hedefine göre birlikte plan yapalım, her konuyu adım adım çalışalım.</p>
+      <div class="hero-acts"><button class="btn btn-orange" data-go="iletisim"><i data-lucide="calendar-plus"></i>Ders talep et</button><button class="btn btn-ghost" id="toPlan"><i data-lucide="route"></i>1 dakikada planını çıkar</button></div>
+      <div class="hero-contact"><span><i data-lucide="phone"></i><b>${PHONE}</b></span><span><i data-lucide="mail"></i><b>${MAIL}</b></span></div>
+    </div>
+    <figure class="player" aria-label="Ders vitrini: biyoloji ve matematik animasyonları">
+      <div class="pl-top"><span class="pl-rec"></span><span>ders vitrini</span><span class="pl-badge bio" id="plBadge">Biyoloji · TYT</span></div>
+      <div class="pl-screen"><canvas id="plCanvas" role="img" aria-label="Biyoloji ve matematik konularını sırayla gösteren animasyon"></canvas></div>
+      <figcaption class="pl-cap"><b id="plName">Mitoz bölünme</b><span id="plCap">İnterfaz: hücre bölünmeye hazırlanır, DNA eşlenir.</span></figcaption>
+      <div class="pl-bar">
+        <button class="pl-btn" id="plPrev" aria-label="Önceki"><i data-lucide="skip-back"></i></button>
+        <button class="pl-btn main" id="plPlay" aria-label="Duraklat"><i data-lucide="pause"></i></button>
+        <button class="pl-btn" id="plNext" aria-label="Sonraki"><i data-lucide="skip-forward"></i></button>
+        <div class="pl-seg">${SCENES.map(()=>'<i><span></span></i>').join('')}</div>
+        <span class="pl-time num" id="plTime">0:00 / 0:08</span>
+      </div>
+      <div class="pl-chips">${SCENES.map((s,i)=>`<button data-sc="${i}" class="${s.k}" aria-pressed="${i===0}">${s.chip}</button>`).join('')}</div>
+    </figure>
+  </div></section>
+
+  <section class="countdown"><div class="wrap cd-in">
+    <div class="cd-l"><span class="hand">hedef haziran</span><h2>TYT’ye kalan süre</h2><p>TYT 19 Haziran 2027 Cumartesi · AYT 20 Haziran 2027 Pazar <small>(ÖSYM 2027 takvimi)</small></p></div>
+    <div class="cd-nums" id="cd" aria-live="off"></div>
+    <p class="motto hand" id="motto">${MOTTO[0]}</p>
+    <div class="cd-links"><button class="btn btn-navy btn-sm" id="toPlan2"><i data-lucide="route"></i>Bu süreye göre planını çıkar</button><button class="btn btn-ghost btn-sm" data-go="deneme" data-tab="net"><i data-lucide="calculator"></i>Netini hesapla</button></div>
+  </div></section>
+
+  <section class="band-green" id="binder"><div class="wrap band-in">
+    <div>
+      <h2>Ne öğretiyorum?</h2>
+      <span class="hand">sekmeye dokun, defteri aç →</span>
+      <p class="sub">İki branş, dört ders: TYT ve AYT Biyoloji, TYT ve AYT Matematik. Her biri sınav müfredatına göre sıralı konularla.</p>
+      <div class="mini-stats"><div><b>13</b><span>biyoloji ünitesi</span></div><div><b>15</b><span>matematik ünitesi</span></div></div>
+    </div>
+    <div class="binder" style="margin-top:46px">
+      <div class="tabs" role="tablist">${FOUR.map(([k,lv])=>`<button role="tab" data-bt="${k}-${lv}" aria-selected="${binderSel===k+'-'+lv}" style="background:${TABC[k+'-'+lv]}"><span class="lf">${COURSES[k].levels[lv].label}</span><span class="ls">${lv} ${k==='bio'?'Biyo':'Mat'}</span></button>`).join('')}</div>
+      <div class="binder-body" id="binderBody">${binderHTML()}</div>
+    </div>
+  </div></section>
+
+  <section class="plan-sec" id="planSec"><div class="wrap plan-in">
+    <div class="plan-l">
+      <span class="eyebrow">1 dakika sürer</span>
+      <h2>Sınava kadar <mark class="hl">planın</mark> hazır olsun</h2>
+      <p>Sınıfını, derslerini, şu anki netlerini ve haftalık süreni seç. Kalan haftalara göre biyoloji ve matematik konularını aylara dağıtan bir taslak plan çıkarayım.</p>
+      <ul class="plan-ul"><li><i data-lucide="calendar-range"></i>Konular ay ay sıralanır</li><li><i data-lucide="gauge"></i>Netin düşük olan derse daha çok saat</li><li><i data-lucide="message-circle"></i>Tek dokunuşla Halime Hoca’ya gönder</li></ul>
+    </div>
+    <div class="planner" id="planner">${plannerHTML()}</div>
+  </div></section>
+
+  <section class="cards-sec"><div class="wrap">
+    <div class="row spread g12" style="align-items:flex-end"><div><span class="eyebrow">otobüste, molada, yatmadan önce</span><h2>60 saniyede tekrar</h2></div><p class="muted" style="max-width:360px">Karta dokun, arkasını çevir. Biyoloji yeşil, matematik mavi.</p></div>
+    ${cardsHTML()}
+  </div></section>
+
+  <section><div class="wrap about-home">
+    <div class="specimen">
+      <div class="specimen-top"><span class="mono-h">H</span><div><b>Halime Hoca</b><span>Yüksek Biyolog</span></div></div>
+      <dl>
+        <dt>Branş</dt><dd><span class="tag bio">Biyoloji</span> <span class="tag mat">Matematik</span></dd>
+        <dt>Sınavlar</dt><dd>TYT · AYT</dd>
+        <dt>Telefon</dt><dd>${PHONE}</dd>
+        <dt class="last">E-posta</dt><dd class="last">${MAIL}</dd>
+      </dl>
+    </div>
+    <div class="about-txt">
+      <span class="eyebrow">hakkımda</span>
+      <h2>Bir öğretmen, iki branş, tek hedef: <mark class="hl">anlamak</mark></h2>
+      <p>Biyolojide canlıların gerçekten nasıl çalıştığını, matematikte formülün nereden geldiğini anlatıyorum. İki derste de yol aynı: önce mantık, sonra kural, sonra bol soru.</p>
+      <p>Derslerin akışını senin hedef sınavına ve eksik konularına göre birlikte belirliyoruz.</p>
+      <div class="row g12" style="margin-top:22px"><button class="btn btn-navy" data-go="hakkinda" data-about="halime">Hakkımda daha fazla</button><a class="btn btn-emerald" href="${WA}" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>WhatsApp</a></div>
+    </div>
+  </div></section>
+
+  <section class="path"><div class="wrap path-in">
+    <span class="eyebrow">nasıl çalışıyoruz?</span>
+    <h2>Üç adımda derse başla</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><b>Tanışalım</b><p>Hedef sınavını ve zorlandığın konuları konuşuruz.</p></li>
+      <li><span class="n">2</span><b>Planı kuralım</b><p>Biyoloji ve matematik konularının sırası, haftalık ders saatleri ve ödevler sana göre ayarlanır.</p></li>
+      <li><span class="n">3</span><b>Çalışalım</b><p>Canlı derslerde konuyu işler, ödevler ve soru çözümüyle pekiştiririz.</p></li>
+    </ol>
+  </div></section>
+
+  <section><div class="wrap duo">
+    <div class="qotd" id="qotd"></div>
+    <div class="board">
+      <h3>Kendini dene</h3>
+      <p class="muted" style="margin-top:6px">Kayıt gerekmez, hepsi tarayıcında çalışır.</p>
+      <div class="tools">
+        <button data-go="deneme" data-tab="bio"><i data-lucide="microscope"></i><span><b>Biyoloji testi</b><small>10 soru, açıklamalı</small></span></button>
+        <button data-go="deneme" data-tab="matq"><i data-lucide="sigma"></i><span><b>Matematik testi</b><small>10 soru, açıklamalı</small></span></button>
+        <button data-go="deneme" data-tab="net"><i data-lucide="calculator"></i><span><b>Net hesapla</b><small>TYT ve AYT</small></span></button>
+        <button data-go="deneme" data-tab="mat"><i data-lucide="chart-spline"></i><span><b>Denklem ve grafik</b><small>Adım adım çözüm</small></span></button>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="call"><div class="wrap call-in">
+    <div>
+      <span class="hand">hemen başlayalım</span>
+      <h2>${PHONE}</h2>
+      <p class="mail">${MAIL}</p>
+    </div>
+    <div class="call-box">
+      <a class="btn btn-emerald" href="${WA}" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>WhatsApp’tan yaz</a>
+      <button class="btn btn-orange" data-go="iletisim"><i data-lucide="send"></i>Başvuru formunu doldur</button>
+      <button class="btn btn-line" data-copy="phone"><i data-lucide="copy"></i>Numarayı kopyala</button>
+    </div>
+  </div></section>`;
+}
+function binderHTML(){
+  const [k,lv] = binderSel.split('-'), L = COURSES[k].levels[lv];
+  return `<div class="binder-head"><h3>${L.label}</h3><span class="hand" style="font-size:1.35rem;color:var(--orange)">${L.topics.length} ünite</span></div>
+    <ol class="toc">${L.topics.map((t,i)=>`<li><span class="no">${i+1}</span><span class="tt">${t}</span><span class="ut">Ünite ${i+1}</span></li>`).join('')}</ol>
+    <div class="binder-foot"><button class="btn btn-orange btn-sm" data-quote="${k}" data-lvl="${lv}"><i data-lucide="send"></i>${L.label} ön kayıt</button><button class="btn btn-ghost btn-sm" data-go="egitimler" data-course="${k}" data-lv="${lv}">Ders sayfası</button></div>`;
+}
+let qdSet = 'bio';
+function drawQotd(){
+  const box = $('#qotd'); if (!box) return;
+  const QS = QUIZZES[qdSet].qs, d = new Date(), idx = (d.getFullYear()*372 + d.getMonth()*31 + d.getDate()) % QS.length, Q = QS[idx];
+  box.innerHTML = `<span class="hand">günün sorusu</span>
+    <div class="q-switch" role="tablist"><button data-qs="bio" aria-selected="${qdSet==='bio'}"><i data-lucide="microscope"></i>Biyoloji</button><button data-qs="matq" aria-selected="${qdSet==='matq'}"><i data-lucide="sigma"></i>Matematik</button></div>
+    <span class="q-type" style="display:block;margin-top:12px">${Q.type}</span><h3>${Q.q}</h3>
+    <div class="opts">${Q.o.map((o,i)=>`<button class="opt" data-qo="${i}"><span class="k">${'ABCD'[i]}</span>${esc(o)}</button>`).join('')}</div><div id="qfb" style="margin-top:14px"></div>`;
+  icons();
+  $$('[data-qs]').forEach(b => b.onclick = () => { qdSet = b.dataset.qs; drawQotd(); });
+  $$('[data-qo]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.qo, ok = i === Q.a;
+    $$('[data-qo]').forEach(x => { const k = +x.dataset.qo; x.disabled = true; if (k===Q.a) x.classList.add('right'); else if (k===i) x.classList.add('wrong'); });
+    if (ok) confetti();
+    $('#qfb').innerHTML = `<div class="feedback ${ok?'ok':'no'}"><i data-lucide="${ok?'circle-check':'circle-x'}"></i><div><b>${ok?'Doğru!':'Doğru cevap: '+esc(Q.o[Q.a])}</b><p style="margin-top:4px">${esc(Q.e)}</p></div></div>
+      <div class="row g8" style="margin-top:12px"><button class="btn btn-navy btn-sm" data-go="deneme" data-tab="${qdSet}">10 soruluk testi çöz</button></div>`;
+    icons();
+  });
+}
+function bindHome(){
+  $$('[data-bt]').forEach(b => b.onclick = () => { binderSel = b.dataset.bt; $$('[data-bt]').forEach(x=>x.setAttribute('aria-selected', x===b)); $('#binderBody').innerHTML = binderHTML(); icons(); });
+  drawQotd(); plInit(); cdInit(); bindPlanner(); bindCards();
+  const toP = () => $('#planSec').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  $('#toPlan').onclick = toP; $('#toPlan2').onclick = toP;
+}
+
+/* ---------- Dersler ---------- */
+function vCourses(){
+  const L = COURSES[courseSel].levels[levelPick[courseSel]];
+  return banner('egitimler', L.label) + `<div class="wrap page-body with-side">
+    <aside class="side"><div class="side-menu"><h4>dersler</h4>${FOUR.map(([k,lv])=>`<button class="${k===courseSel && lv===levelPick[k]?'on':''}" data-go="egitimler" data-course="${k}" data-lv="${lv}"><i data-lucide="${CIC[k+'-'+lv]}"></i>${COURSES[k].levels[lv].label}</button>`).join('')}</div>${sideContact()}</aside>
+    <div class="card stack g20" id="courseBody">${courseHTML(courseSel)}</div></div>`;
+}
+function courseHTML(k){
+  const c = COURSES[k], lv = levelPick[k], L = c.levels[lv];
+  return `<div class="course-top"><span class="course-ic ic-${k}" style="width:58px;height:58px"><i data-lucide="${CIC[k+'-'+lv]}"></i></span><div style="min-width:0"><span class="eyebrow">${c.tag}</span><h2 style="font-size:1.8rem;color:var(--navy);font-weight:900">${L.label}</h2></div></div>
+    <div class="lvl-tabs">${Object.keys(c.levels).map(l=>`<button data-lvltab="${l}" aria-pressed="${l===lv}">${c.levels[l].label}</button>`).join('')}</div>
+    <ol class="topics">${L.topics.map(t=>`<li><span>${t}</span></li>`).join('')}</ol>
+    <div class="table-wrap"><table class="facts"><tbody><tr><th>Eğitmen</th><td><b>Halime Hoca</b> · Yüksek Biyolog</td></tr><tr><th>İletişim</th><td>${PHONE} · <span style="overflow-wrap:anywhere">${MAIL}</span></td></tr></tbody></table></div>
+    <div class="row g8"><button class="btn btn-orange" data-quote="${k}" data-lvl="${lv}"><i data-lucide="send"></i>${L.label} ön kayıt</button><button class="btn btn-ghost" data-lab="${k}"><i data-lucide="flask-conical"></i>Deneme alanını aç</button></div>`;
+}
+function bindCourse(){
+  $$('[data-lvltab]').forEach(b => b.onclick = () => { levelPick[courseSel] = b.dataset.lvltab; store.set('levels', levelPick); render('egitimler'); });
+}
+
+/* ---------- Hakkımda ---------- */
+function vAbout(){
+  const items = [['halime','user-round','Halime Hoca'],['bicim','calendar-range','Ders düzeni']];
+  if (!items.some(x=>x[0]===aboutTab)) aboutTab = 'halime';
+  const sub = items.find(x=>x[0]===aboutTab)[2];
+  const body = aboutTab === 'halime' ? `
+    <div class="about-home" style="padding:0;gap:28px">
+      <div class="specimen">
+        <div class="specimen-top"><span class="mono-h">H</span><div><b>Halime Hoca</b><span>Yüksek Biyolog</span></div></div>
+        <dl><dt>Branş</dt><dd>Biyoloji · Matematik</dd><dt>Sınavlar</dt><dd>TYT · AYT</dd><dt>Telefon</dt><dd>${PHONE}</dd><dt class="last">E-posta</dt><dd class="last">${MAIL}</dd></dl>
+      </div>
+      <div class="stack g12">
+        <div class="contact-line"><i data-lucide="phone" style="color:var(--orange)"></i><span class="val">${PHONE}</span><button class="btn btn-ghost btn-sm" data-copy="phone" style="margin-left:auto"><i data-lucide="copy"></i>Kopyala</button></div>
+        <div class="contact-line"><i data-lucide="mail" style="color:var(--orange)"></i><span class="val">${MAIL}</span><button class="btn btn-ghost btn-sm" data-copy="mail" style="margin-left:auto"><i data-lucide="copy"></i>Kopyala</button></div>
+        <div class="row g8"><a class="btn btn-emerald btn-sm" href="${WA}" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>WhatsApp</a><a class="btn btn-navy btn-sm" href="tel:+905541270318"><i data-lucide="phone-call"></i>Ara</a><a class="btn btn-ghost btn-sm" href="mailto:${MAIL}"><i data-lucide="mail"></i>E-posta</a></div>
+      </div>
+    </div>
+    <div class="prose"><p>Yüksek Biyolog olarak TYT ve AYT Biyoloji ile TYT ve AYT Matematik dersleri veriyorum.</p><p>Derslerin akışını öğrencinin hedef sınavına ve eksik konularına göre birlikte belirliyoruz. Her konu ödev ve soru çözümüyle pekiştiriliyor.</p></div>
+    <div class="stack g8"><b>Verdiğim dersler</b><div class="row g8">${FOUR.map(([k,lv])=>`<button class="chip" style="border:0;cursor:pointer" data-go="egitimler" data-course="${k}" data-lv="${lv}">${COURSES[k].levels[lv].label}</button>`).join('')}</div></div>` : `
+    <h2 style="font-size:1.6rem;color:var(--navy);font-weight:900">Ders düzeni</h2>
+    <div class="table-wrap"><table class="facts"><tbody>
+      <tr><th>Dersler</th><td>TYT Biyoloji · AYT Biyoloji · TYT Matematik · AYT Matematik</td></tr>
+      <tr><th>Biçim</th><td>Birebir online · Küçük grup online · Yüz yüze</td></tr>
+      <tr><th>Planlama</th><td>Gün, saat ve konu sırası ilk görüşmede birlikte belirlenir</td></tr>
+      <tr><th>Pekiştirme</th><td>Ödev ve soru çözümü</td></tr></tbody></table></div>
+    <div class="row g8"><button class="btn btn-orange" data-go="iletisim"><i data-lucide="calendar-plus"></i>Görüşme iste</button></div>`;
+  return banner('hakkinda', sub) + `<div class="wrap page-body with-side">
+    <aside class="side"><div class="side-menu"><h4>hakkımda</h4>${items.map(([k,ic,l])=>`<button class="${k===aboutTab?'on':''}" data-go="hakkinda" data-about="${k}"><i data-lucide="${ic}"></i>${l}</button>`).join('')}</div>${sideContact()}</aside>
+    <div class="card stack g20">${body}</div></div>`;
+}
+
+/* ---------- Gizlilik ---------- */
+function vPrivacy(){
+  return banner('gizlilik') + `<div class="wrap page-body"><div class="card prose-page">
+    <h2>Gizlilik ve kişisel verilerin korunması</h2>
+    <p class="muted">Son güncelleme: Aralık 2026</p>
+    <h3>Veri sorumlusu</h3>
+    <p>Halime Hoca · E-posta: <b>${MAIL}</b> · Telefon: <b>${PHONE}</b></p>
+    <h3>Bu site hangi bilgileri topluyor?</h3>
+    <p>Hakademi’nin kendi sunucusunda bir veritabanı yoktur; bu site ziyaretçilerden bilgi toplamaz ve kaydetmez.</p>
+    <ul>
+      <li><b>Başvuru formu:</b> Yazdığın ad, telefon ve mesaj bir sunucuya gönderilmez. “WhatsApp ile Gönder” ya da “E-posta ile Gönder” düğmesine bastığında bu bilgiler senin cihazında hazır bir mesaja dönüştürülür; mesajı göndermek ya da göndermemek senin kararındır.</li>
+      <li><b>Tarayıcı belleği (localStorage):</b> Form taslağın, çalışma planı seçimlerin, net hesaplayıcıdaki sayılar ve test skorların yalnızca kendi tarayıcında saklanır. Bize ulaşmaz. Tarayıcı verilerini sildiğinde bunlar da silinir.</li>
+      <li><b>Dış hizmetler:</b> Yazı tipleri Google Fonts’tan, simgeler jsDelivr’den yüklenir. Bu hizmetler, sayfayı açtığında teknik olarak IP adresini görebilir. Site ayrıca reklam ya da takip çerezi kullanmaz.</li>
+    </ul>
+    <h3>İletişime geçtiğinde</h3>
+    <p>WhatsApp, telefon veya e-posta ile ulaştığında paylaştığın ad, telefon ve ders bilgileri yalnızca seninle iletişim kurmak, ders planlamak ve ders sürecini yürütmek için kullanılır; üçüncü kişilerle paylaşılmaz. Ders ilişkisi sona erdiğinde ya da talep etmen hâlinde silinir.</p>
+    <h3>Hakların</h3>
+    <p>6698 sayılı Kişisel Verilerin Korunması Kanunu’nun 11. maddesi kapsamında; verilerinin işlenip işlenmediğini öğrenme, düzeltilmesini veya silinmesini isteme gibi haklara sahipsin. Taleplerini <b>${MAIL}</b> adresine iletebilirsin.</p>
+    <h3>18 yaşından küçükler</h3>
+    <p>18 yaşından küçük öğrenciler için ders başvurusunun velisiyle birlikte yapılmasını rica ediyoruz.</p>
+  </div></div>`;
+}
+/* ---------- İnteraktif Deneme Alanı ---------- */
+function vLab(){
+  return `<div class="section-head"><span class="eyebrow">mini uygulamalar</span><h2>Dersten önce kendin dene</h2><p class="muted">Testler, denklem aracı, net hesaplayıcı ve kavram kartları. Hepsi tarayıcıda çalışır, kayıt gerekmez.</p></div>
+    <div class="lab-tabs">
+      <button data-ltab="bio" aria-pressed="${labTab==='bio'}"><i data-lucide="microscope"></i>Biyoloji Testi</button>
+      <button data-ltab="matq" aria-pressed="${labTab==='matq'}"><i data-lucide="sigma"></i>Matematik Testi</button>
+      <button data-ltab="mat" aria-pressed="${labTab==='mat'}"><i data-lucide="chart-spline"></i>Denklem ve Grafik</button>
+      <button data-ltab="net" aria-pressed="${labTab==='net'}"><i data-lucide="calculator"></i>Net Hesapla</button>
+      <button data-ltab="cards" aria-pressed="${labTab==='cards'}"><i data-lucide="layers"></i>Kavram Kartları</button>
+    </div>
+    <div id="labBody"></div>`;
+}
+function bindLab(){
+  $$('[data-ltab]').forEach(b => b.onclick = () => { labTab = b.dataset.ltab; $$('[data-ltab]').forEach(x=>x.setAttribute('aria-pressed', x===b)); drawLab(); });
+  drawLab();
+}
+function drawLab(){
+  const body = $('#labBody');
+  if (labTab === 'mat') { body.innerHTML = mathHTML(); icons(); bindMath(); }
+  else if (labTab === 'net') { body.innerHTML = netHTML(); icons(); bindNet(); }
+  else if (labTab === 'cards') { body.innerHTML = `<div class="cards-sec in-lab">${cardsHTML()}</div>`; icons(); bindCards(); }
+  else { body.innerHTML = '<div class="card quiz" id="quiz"></div>'; startQuiz(labTab); }
+}
+
+/* Matematik */
+function mathHTML(){
+  return `<div class="lab">
+    <div class="card stack g16">
+      <div class="subtabs"><button data-mm="parabol" aria-pressed="${mathMode==='parabol'}">İkinci derece (ax²+bx+c)</button><button data-mm="dogrusal" aria-pressed="${mathMode==='dogrusal'}">Birinci derece denklem</button></div>
+      ${mathMode==='parabol' ? `
+        <p class="muted" style="font-size:14px">Katsayıları değiştir; diskriminant, kökler, tepe noktası ve grafik anında güncellenir.</p>
+        <div class="coef"><label class="f">a<input class="in mono" id="ca" type="number" step="0.5" value="1"></label><label class="f">b<input class="in mono" id="cb" type="number" step="0.5" value="-2"></label><label class="f">c<input class="in mono" id="cc" type="number" step="0.5" value="-3"></label></div>
+        <div class="row g8"><span class="muted" style="font-size:13px">Örnekler:</span>
+          <button class="btn btn-ghost btn-sm" data-ex="1,-2,-3">İki kök</button><button class="btn btn-ghost btn-sm" data-ex="1,-4,4">Çakışık kök</button><button class="btn btn-ghost btn-sm" data-ex="-0.5,1,4">Aşağı açılan</button><button class="btn btn-ghost btn-sm" data-ex="1,2,5">Kök yok</button></div>`
+      : `
+        <p class="muted" style="font-size:14px">ax + b = c denklemini adım adım çözer ve sonucu yerine koyarak doğrular.</p>
+        <div class="coef"><label class="f">a<input class="in mono" id="la" type="number" step="1" value="3"></label><label class="f">b<input class="in mono" id="lb" type="number" step="1" value="5"></label><label class="f">c<input class="in mono" id="lc" type="number" step="1" value="20"></label></div>`}
+      <div class="eq-display" id="eqd"></div>
+      <ol class="sol-steps" id="steps"></ol>
+      <div id="ans"></div>
+    </div>
+    <div class="card stack g12">
+      <div class="row spread"><h4 style="font-size:18px">Grafik</h4><span class="chip mono">x, y ∈ [−10, 10]</span></div>
+      <canvas id="cv" width="640" height="560" aria-label="Fonksiyon grafiği"></canvas>
+      <p class="muted" style="font-size:13px" id="cvNote"></p>
+    </div>
+  </div>`;
+}
+function bindMath(){
+  $$('[data-mm]').forEach(b => b.onclick = () => { mathMode = b.dataset.mm; drawLab(); });
+  $$('[data-ex]').forEach(b => b.onclick = () => { const [a,bb,c] = b.dataset.ex.split(','); $('#ca').value=a; $('#cb').value=bb; $('#cc').value=c; mathUpdate(); });
+  $$('#labBody input').forEach(i => i.addEventListener('input', mathUpdate));
+  mathUpdate();
+}
+const sgn = v => v < 0 ? ' − '+fmt(-v) : ' + '+fmt(v);
+function mathUpdate(){
+  const steps = [], st = (t, m) => steps.push(`<li><div>${t}${m?`<div class="m">${m}</div>`:''}</div></li>`);
+  let ans = '', fn = null, marks = [], note = '', hline = null;
+  if (mathMode === 'parabol'){
+    const a = parseFloat($('#ca').value)||0, b = parseFloat($('#cb').value)||0, c = parseFloat($('#cc').value)||0;
+    $('#eqd').textContent = `f(x) = ${fmt(a)}x²${sgn(b)}x${sgn(c)}`;
+    if (a === 0){ st('a = 0 olduğunda ifade ikinci dereceden değildir; doğrusal bir fonksiyona dönüşür.', `f(x) = ${fmt(b)}x${sgn(c)}`); ans = `<div class="answer bad">a sıfır olamaz. Birinci derece denklemler için diğer sekmeyi kullan.</div>`; fn = x => b*x + c; }
+    else {
+      const D = b*b - 4*a*c;
+      st('Diskriminantı hesapla: Δ = b² − 4ac', `Δ = (${fmt(b)})² − 4·(${fmt(a)})·(${fmt(c)}) = ${fmt(D)}`);
+      if (D > 0){ const x1 = (-b - Math.sqrt(D))/(2*a), x2 = (-b + Math.sqrt(D))/(2*a);
+        st('Δ > 0 olduğu için iki farklı reel kök vardır: x = (−b ± √Δ) / 2a', `x₁ = ${fmt(Math.min(x1,x2))},  x₂ = ${fmt(Math.max(x1,x2))}`);
+        st('Kök-katsayı ilişkisiyle kontrol et: x₁ + x₂ = −b/a, x₁·x₂ = c/a', `x₁ + x₂ = ${fmt(x1+x2)},  x₁·x₂ = ${fmt(x1*x2)}`);
+        marks.push([x1,0,'var(--orange)'],[x2,0,'var(--orange)']); ans = `<div class="answer">Kökler: x₁ = ${fmt(Math.min(x1,x2))}, x₂ = ${fmt(Math.max(x1,x2))}</div>`; }
+      else if (D === 0){ const x0 = -b/(2*a); st('Δ = 0 olduğu için çakışık (çift) kök vardır: x = −b / 2a', `x₀ = ${fmt(x0)}`); marks.push([x0,0,'var(--orange)']); ans = `<div class="answer">Çakışık kök: x = ${fmt(x0)}</div>`; }
+      else { st('Δ < 0 olduğu için reel kök yoktur; parabol x eksenini kesmez.', `Δ = ${fmt(D)} < 0`); ans = `<div class="answer bad">Reel kök yok. Grafik x eksenine değmiyor.</div>`; }
+      const r = -b/(2*a), k = a*r*r + b*r + c;
+      st('Tepe noktası T(r, k): r = −b / 2a, k = f(r)', `T(${fmt(r)}, ${fmt(k)})`);
+      st(`a ${a>0?'> 0: kollar yukarı bakar, k en küçük değerdir':'< 0: kollar aşağı bakar, k en büyük değerdir'}. y eksenini kestiği nokta (0, c):`, `(0, ${fmt(c)})`);
+      marks.push([r,k,'var(--emerald)'],[0,c,'var(--sky)']);
+      fn = x => a*x*x + b*x + c; note = 'Turuncu: kökler · Yeşil: tepe noktası · Mavi: y eksenini kesim noktası';
+    }
+  } else {
+    const a = parseFloat($('#la').value)||0, b = parseFloat($('#lb').value)||0, c = parseFloat($('#lc').value)||0;
+    $('#eqd').textContent = `${fmt(a)}x${sgn(b)} = ${fmt(c)}`;
+    if (a === 0){ st('x’in katsayısı 0 olduğunda x denklemden kaybolur.', `${fmt(b)} = ${fmt(c)}`); ans = b===c ? `<div class="answer">Her x değeri çözümdür (özdeşlik).</div>` : `<div class="answer bad">Çözüm yok: ${fmt(b)} ≠ ${fmt(c)}</div>`; }
+    else {
+      st(`Her iki taraftan ${fmt(b)} çıkar.`, `${fmt(a)}x = ${fmt(c)} − (${fmt(b)}) = ${fmt(c-b)}`);
+      const x = (c-b)/a;
+      st(`Her iki tarafı ${fmt(a)} ile böl.`, `x = ${fmt(c-b)} / ${fmt(a)} = ${fmt(x)}`);
+      st('Kontrol: bulunan değeri yerine koy.', `${fmt(a)}·(${fmt(x)})${sgn(b)} = ${fmt(a*x+b)} ✓`);
+      ans = `<div class="answer">Çözüm: x = ${fmt(x)}</div>`; marks.push([x,c,'var(--orange)']);
+      note = `y = ${fmt(a)}x${sgn(b)} doğrusu ile y = ${fmt(c)} yatay doğrusunun kesiştiği nokta çözümdür.`;
+    }
+    fn = x => a*x + b; hline = c;
+  }
+  $('#steps').innerHTML = steps.join(''); $('#ans').innerHTML = ans; $('#cvNote').textContent = note;
+  drawGraph(fn, marks, hline);
+}
+function drawGraph(fn, marks, hline){
+  const cv = $('#cv'); if (!cv) return; const ctx = cv.getContext('2d'); const W = cv.width, H = cv.height;
+  const css = getComputedStyle(document.documentElement), col = v => { const m = /var\((--[\w-]+)\)/.exec(v); return m ? css.getPropertyValue(m[1]).trim() : v; };
+  const X = x => (x+10)/20*W, Y = y => H - (y+10)/20*H;
+  ctx.fillStyle = '#fff'; ctx.fillRect(0,0,W,H); ctx.lineWidth = 1;
+  for (let i=-10;i<=10;i++){ ctx.strokeStyle = col('var(--line)'); ctx.beginPath(); ctx.moveTo(X(i),0); ctx.lineTo(X(i),H); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0,Y(i)); ctx.lineTo(W,Y(i)); ctx.stroke(); }
+  ctx.strokeStyle = col('var(--muted)'); ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(X(0),0); ctx.lineTo(X(0),H); ctx.moveTo(0,Y(0)); ctx.lineTo(W,Y(0)); ctx.stroke();
+  ctx.fillStyle = col('var(--muted)'); ctx.font = '14px JetBrains Mono, monospace';
+  for (let i=-8;i<=8;i+=2){ if(!i) continue; ctx.fillText(i, X(i)-6, Y(0)+18); ctx.fillText(i, X(0)+6, Y(i)+5); }
+  if (hline !== null){ ctx.strokeStyle = col('var(--sky)'); ctx.setLineDash([8,6]); ctx.beginPath(); ctx.moveTo(0,Y(hline)); ctx.lineTo(W,Y(hline)); ctx.stroke(); ctx.setLineDash([]); }
+  if (fn){ ctx.strokeStyle = col('var(--navy)'); ctx.lineWidth = 3.5; ctx.beginPath(); let started = false;
+    for (let px=0; px<=W; px+=2){ const x = px/W*20-10, py = Y(fn(x)); if (py < -2000 || py > H+2000){ started=false; continue; } started ? ctx.lineTo(px,py) : ctx.moveTo(px,py); started = true; }
+    ctx.stroke(); }
+  marks.forEach(([x,y,c]) => { if (Math.abs(x)>10||Math.abs(y)>10) return; ctx.fillStyle = col(c); ctx.beginPath(); ctx.arc(X(x),Y(y),8,0,7); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.stroke(); });
+}
+
+/* Testler */
+const hl = s => esc(s).replace(/(\/\/.*)$/gm,'<span class="c">$1</span>').replace(/(&quot;.*?&quot;)/g,'<span class="s">$1</span>').replace(/\b(int|char|unsigned|for|while|return|printf|sizeof)\b/g,'<span class="k">$1</span>');
+const QUIZZES = {
+  bio:{ title:'Biyoloji Mini Testi', ic:'microscope', cta:['bio','Biyoloji Dersi Talep Et'], qs:[
+    {type:'TYT · Hücre', q:'Aşağıdaki organellerden hangisi prokaryot ve ökaryot tüm hücrelerde bulunur?', o:['Mitokondri','Ribozom','Kloroplast','Golgi cisimciği'], a:1, e:'Ribozom zarsız bir organeldir ve protein sentezi için tüm hücrelerde bulunur. Mitokondri, kloroplast ve Golgi yalnızca ökaryot hücrelerde görülür.'},
+    {type:'TYT · Bileşikler', q:'Enzimlerin yapısını temel olarak hangi organik bileşik oluşturur?', o:['Karbonhidrat','Lipit','Protein','Nükleik asit'], a:2, e:'Enzimler protein yapılı biyolojik katalizörlerdir. Bazı enzimler çalışmak için vitamin ya da mineral kökenli yardımcı kısımlara ihtiyaç duyar.'},
+    {type:'TYT · Bileşikler', q:'DNA’da bulunup RNA’da bulunmayan organik baz hangisidir?', o:['Adenin','Guanin','Sitozin','Timin'], a:3, e:'DNA’da A, T, G, C; RNA’da A, U, G, C bulunur. Timin yalnızca DNA’da, urasil yalnızca RNA’da yer alır.'},
+    {type:'TYT · Üreme', q:'2n = 46 kromozomlu bir insan hücresinde mayoz sonucunda oluşan hücrelerin kromozom sayısı kaçtır?', o:['92','46','23','12'], a:2, e:'Mayoz bölünmede kromozom sayısı yarıya iner; 2n = 46 olan hücreden n = 23 kromozomlu 4 hücre oluşur.'},
+    {type:'TYT · Genetik', q:'Renk körlüğü X’e bağlı çekinik bir özelliktir. Taşıyıcı bir anne ile sağlıklı bir babanın erkek çocuklarının renk körü olma olasılığı nedir?', o:['0','1/4','1/2','1'], a:2, e:'Anne XᴿXʳ, baba XᴿY. Erkek çocuk X kromozomunu anneden alır; Xʳ alma olasılığı 1/2’dir.'},
+    {type:'TYT · Ekosistem', q:'Bir ekosistemde enerji akışı için hangisi doğrudur?', o:['Döngüseldir, sürekli geri kazanılır','Üreticilerden tüketicilere tek yönlüdür','Ayrıştırıcılardan üreticilere doğrudur','Her basamakta artar'], a:1, e:'Enerji üreticilerden tüketicilere tek yönlü akar ve her basamakta büyük kısmı ısı olarak kaybolur. Madde ise döngüseldir.'},
+    {type:'AYT · Biyokimya', q:'Fotosentezin ışığa bağımlı tepkimeleri kloroplastın hangi bölümünde gerçekleşir?', o:['Stroma','Tilakoit zar','Dış zar','Zarlar arası boşluk'], a:1, e:'Işığa bağımlı tepkimeler tilakoit zarlarda gerçekleşir; ATP ve NADPH üretilir. Işıktan bağımsız tepkimeler (Calvin döngüsü) stromada gerçekleşir.'},
+    {type:'AYT · Biyokimya', q:'Aşağıdaki canlılardan hangisi kemosentez yapar?', o:['Maya mantarı','Öglena','Nitrifikasyon bakterileri','Amip'], a:2, e:'Nitrifikasyon bakterileri amonyak ve nitrit gibi inorganik maddeleri oksitleyerek elde ettikleri kimyasal enerjiyle organik madde sentezler.'},
+    {type:'AYT · Fizyoloji', q:'İnsan kanında oksijeni taşıyan protein hangisidir?', o:['Hemoglobin','Fibrinojen','Albümin','Miyozin'], a:0, e:'Alyuvarlardaki hemoglobin, yapısındaki demir sayesinde oksijene bağlanarak dokulara taşır.'},
+    {type:'AYT · Embriyoloji', q:'Sinir sistemi hangi embriyonik tabakadan gelişir?', o:['Endoderm','Mezoderm','Ektoderm','Trofoblast'], a:2, e:'Ektodermden sinir sistemi, duyu organları ve deri epiteli gelişir. Mezodermden kas, kemik ve dolaşım sistemi; endodermden sindirim ve solunum kanalı epiteli oluşur.'}
+  ]},
+  matq:{ title:'Matematik Mini Testi', ic:'sigma', cta:['mat','Matematik Dersi Talep Et'], qs:[
+    {type:'TYT · Sayılar', q:'12 ile 18 sayılarının EBOB’u kaçtır?', o:['3','6','12','36'], a:1, e:'12 = 2²·3, 18 = 2·3². Ortak çarpanların en küçük üslüleri: 2·3 = 6. (EKOK ise 36’dır.)'},
+    {type:'TYT · Üslü İfadeler', q:'2³ · 2⁴ işleminin sonucu hangisidir?', o:['2¹²','2⁷','4⁷','2¹'], a:1, e:'Tabanları aynı üslü ifadeler çarpılırken üsler toplanır: 2³⁺⁴ = 2⁷ = 128.'},
+    {type:'TYT · İkinci Dereceden Denklemler', q:'x² − 5x + 6 = 0 denkleminin kökler toplamı kaçtır?', o:['6','5','−5','−6'], a:1, e:'Kökler toplamı −b/a = −(−5)/1 = 5. Kontrol: kökler 2 ve 3’tür.'},
+    {type:'TYT · Kümeler', q:'A = {1, 2, 3} kümesinin kaç alt kümesi vardır?', o:['3','6','8','9'], a:2, e:'n elemanlı bir kümenin 2ⁿ alt kümesi vardır: 2³ = 8 (boş küme ve kendisi dahil).'},
+    {type:'TYT · Önermeler', q:'p doğru, q yanlış ise p ∧ q önermesinin doğruluk değeri nedir?', o:['Doğru','Yanlış','Belirsiz','Hem doğru hem yanlış'], a:1, e:'“ve” (∧) bağlacıyla kurulan önerme yalnızca iki önerme de doğruysa doğrudur. q yanlış olduğu için p ∧ q yanlıştır.'},
+    {type:'AYT · Logaritma', q:'log₂ 32 kaçtır?', o:['4','5','6','16'], a:1, e:'2⁵ = 32 olduğu için log₂ 32 = 5.'},
+    {type:'AYT · Trigonometri', q:'sin 30° kaçtır?', o:['1/2','√3/2','√2/2','1'], a:0, e:'Özel açılardan sin 30° = 1/2’dir. (cos 30° = √3/2)'},
+    {type:'AYT · Limit', q:'lim (x→3) (x² − 9)/(x − 3) kaçtır?', o:['0','3','6','Tanımsız'], a:2, e:'x² − 9 = (x − 3)(x + 3). Sadeleştirince ifade x + 3 olur; x → 3 için limit 6’dır.'},
+    {type:'AYT · Türev', q:'f(x) = x³ ise f′(2) kaçtır?', o:['8','12','6','4'], a:1, e:'f′(x) = 3x². x = 2 için 3·4 = 12.'},
+    {type:'AYT · İntegral', q:'∫₀² 2x dx integralinin değeri kaçtır?', o:['2','4','8','1'], a:1, e:'2x’in ters türevi x²’dir. 2² − 0² = 4.'}
+  ]}
+};
+let qset = 'bio', qi = 0, qScore = 0, qAnswered = false;
+function startQuiz(k){ qset = k; qi = 0; qScore = 0; drawQuiz(); }
+function drawQuiz(){
+  const box = $('#quiz'), Z = QUIZZES[qset], QS = Z.qs;
+  if (qi >= QS.length){
+    if (qScore/QS.length >= .7) setTimeout(confetti, 150);
+    const key = 'best_'+qset, best = Math.max(store.get(key,0), qScore); store.set(key, best);
+    const r = qScore/QS.length, msg = r>=.8 ? 'Çok iyi! Konulara sağlam hakimsin; soru çözümüyle hızlanma zamanı.' : r>=.5 ? 'İyi bir temel var. Eksik konuları derslerde kapatabiliriz.' : 'Temel konulardan başlayan bir programla hızla ilerleyebilirsin.';
+    box.innerHTML = `<div class="stack g16" style="text-align:center;align-items:center">
+      <div class="course-ic ic-${qset}" style="width:64px;height:64px"><i data-lucide="trophy"></i></div>
+      <h3 style="font-size:30px"><span class="num">${qScore}</span> / ${QS.length} doğru</h3><p class="muted">${msg}</p><p class="muted" style="font-size:13px">En iyi skorun: <b class="num">${best}</b></p>
+      <div class="row g8" style="justify-content:center"><button class="btn btn-navy" id="qAgain"><i data-lucide="rotate-ccw"></i>Tekrar Çöz</button><button class="btn btn-orange" data-quote="${Z.cta[0]}"><i data-lucide="send"></i>${Z.cta[1]}</button></div></div>`;
+    icons(); $('#qAgain').onclick = () => startQuiz(qset); return;
+  }
+  const Q = QS[qi]; qAnswered = false;
+  box.innerHTML = `<div class="stack g16">
+    <div class="row spread g8"><span class="q-type">${Z.title} · ${Q.type}</span><span class="muted num" style="font-size:13px;font-weight:600">Soru ${qi+1}/${QS.length} · Skor ${qScore}</span></div>
+    <div class="quiz-progress"><span style="width:${qi/QS.length*100}%"></span></div>
+    <div class="q-text">${Q.q}</div>
+    ${Q.code?`<pre class="qcode">${hl(Q.code)}</pre>`:''}
+    <div class="opts">${Q.o.map((o,i)=>`<button class="opt" data-o="${i}"><span class="k">${'ABCD'[i]}</span><span${Q.code?' class="mono"':''}>${esc(o)}</span></button>`).join('')}</div>
+    <div id="fb"></div>
+  </div>`;
+  icons(); $$('[data-o]').forEach(b => b.onclick = () => answer(+b.dataset.o));
+}
+function answer(i){
+  if (qAnswered) return; qAnswered = true;
+  const QS = QUIZZES[qset].qs, Q = QS[qi], ok = i === Q.a; if (ok) qScore++;
+  $$('[data-o]').forEach(b => { const k = +b.dataset.o; b.disabled = true; if (k===Q.a) b.classList.add('right'); else if (k===i) b.classList.add('wrong'); });
+  $('#fb').innerHTML = `<div class="stack g12"><div class="feedback ${ok?'ok':'no'}"><i data-lucide="${ok?'circle-check':'circle-x'}"></i><div><b>${ok?'Doğru!':'Yanlış. Doğru cevap: '+esc(Q.o[Q.a])}</b><p style="margin-top:4px">${esc(Q.e)}</p></div></div>
+    <button class="btn btn-navy" id="qNext" style="align-self:flex-end">${qi===QS.length-1?'Sonucu Gör':'Sonraki Soru'}<i data-lucide="arrow-right"></i></button></div>`;
+  icons(); $('#qNext').onclick = () => { qi++; drawQuiz(); }; $('#qNext').focus();
+}
+
+/* ---------- İletişim / Başvuru ---------- */
+const FORM_OPTS = [['bio-TYT','TYT Biyoloji','microscope'],['bio-AYT','AYT Biyoloji','dna'],['mat-TYT','TYT Matematik','sigma'],['mat-AYT','AYT Matematik','function-square']];
+function prefillKeys(){
+  return prefill.map(k => (k==='bio'||k==='mat') ? `${k}-${prefillLevel && ['TYT','AYT'].includes(prefillLevel) ? prefillLevel : levelPick[k]}` : k);
+}
+function vContact(){
+  const draft = store.get('draft', {});
+  const pre = prefill.length ? prefillKeys() : (draft.courses||[]);
+  const html = `<div class="section-head"><span class="eyebrow">başvuru</span><h2>Ders talebini oluştur</h2><p class="muted">Formu doldur, tanışma görüşmesi için seninle iletişime geçeyim. Dilersen doğrudan arayabilir ya da e-posta gönderebilirsin.</p></div>
+    <div class="dash-grid">
+      <form class="card stack g20" id="applyForm" novalidate>
+        <div class="stack g8"><b>Hangi ders(ler)?</b>
+          <div class="choice-grid">${FORM_OPTS.map(([v,l,ic])=>`<label class="choice"><input type="checkbox" name="course" id="c_${v}" value="${v}" ${pre.includes(v)?'checked':''}><span><i data-lucide="${ic}"></i>${l}</span></label>`).join('')}</div>
+          <span class="err-msg" id="e_course" hidden>En az bir ders seç.</span></div>
+        <div class="form-grid">
+          <label class="f">Ad Soyad<input class="in" id="f_name" autocomplete="name" placeholder="Örn. Ayşe Demir" value="${esc(draft.name||'')}"><span class="err-msg" id="e_name" hidden>Adını yaz.</span></label>
+          <label class="f">Telefon<input class="in" id="f_phone" type="tel" autocomplete="tel" placeholder="05xx xxx xx xx" value="${esc(draft.phone||'')}"><span class="err-msg" id="e_phone" hidden>Geçerli bir telefon numarası yaz.</span></label>
+          <label class="f">Sınıf / durum<select class="in" id="f_grade">${['9. sınıf','10. sınıf','11. sınıf','12. sınıf','Mezun','Üniversite öğrencisi','Çalışan / diğer'].map(l=>`<option ${draft.grade===l?'selected':''}>${l}</option>`).join('')}</select></label>
+          <label class="f">Ders biçimi<select class="in" id="f_format">${['Birebir online','Küçük grup online','Yüz yüze'].map(l=>`<option ${draft.format===l?'selected':''}>${l}</option>`).join('')}</select></label>
+          <label class="f">Uygun zaman<select class="in" id="f_time">${['Hafta içi akşam','Hafta içi gündüz','Hafta sonu'].map(l=>`<option ${draft.time===l?'selected':''}>${l}</option>`).join('')}</select></label>
+        </div>
+        <label class="f">Mesajın (isteğe bağlı)<textarea class="in" id="f_msg" rows="3" placeholder="Hedef sınavın, net hedefin ya da eksik hissettiğin konular…">${esc(draft.msg||'')}</textarea></label>
+        <button class="btn btn-orange" type="submit"><i data-lucide="send"></i>Başvuruyu Oluştur</button>
+        <p class="small-note" style="margin-top:0">Bilgilerin bir sunucuya kaydedilmez; seçtiğin WhatsApp ya da e-posta mesajıyla iletilir. <button type="button" class="linkish" data-go="gizlilik">Gizlilik ve KVKK</button></p>
+        <div id="applyResult"></div>
+      </form>
+      <div class="stack g16">
+        <div class="card stack g12"><b>Doğrudan iletişim</b>
+          <div class="contact-line"><i data-lucide="phone" style="color:var(--orange)"></i><div class="stack" style="min-width:0"><small class="muted">Halime Hoca · Yüksek Biyolog</small><span class="val">${PHONE}</span></div><button class="btn btn-ghost btn-sm" data-copy="phone" style="margin-left:auto"><i data-lucide="copy"></i>Kopyala</button></div>
+          <div class="contact-line"><i data-lucide="mail" style="color:var(--orange)"></i><div class="stack" style="min-width:0"><small class="muted">E-posta</small><span class="val">${MAIL}</span></div><button class="btn btn-ghost btn-sm" data-copy="mail" style="margin-left:auto"><i data-lucide="copy"></i>Kopyala</button></div>
+          <div class="row g8"><a class="btn btn-emerald" style="flex:1" href="${WA}" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>WhatsApp</a><a class="btn btn-navy" style="flex:1" href="tel:+905541270318"><i data-lucide="phone-call"></i>Ara</a></div>
+        </div>
+        <div class="card stack g8"><b>Görüşme saatleri</b>
+          <div class="row spread"><span class="muted">Hafta içi</span><span class="mono num">10:00 – 21:00</span></div>
+          <div class="row spread"><span class="muted">Cumartesi</span><span class="mono num">10:00 – 18:00</span></div>
+          <div class="row spread"><span class="muted">Pazar</span><span class="mono">Kapalı</span></div></div>
+        <div class="card stack g8"><b>Sık sorulanlar</b>
+          <details class="acc"><summary><span>İlk görüşmede ne konuşuyoruz?</span><i data-lucide="chevron-down"></i></summary><ul><li>İlk görüşmede hedefin ve seviyen konuşulur; ayrıntılar bu görüşmede netleşir.</li></ul></details>
+          <details class="acc"><summary><span>Dersler kaç dakika?</span><i data-lucide="chevron-down"></i></summary><ul><li>Birebir dersler 50 dakika, grup dersleri 70 dakikadır.</li></ul></details>
+          <details class="acc"><summary><span>Hangi sınıflar katılabilir?</span><i data-lucide="chevron-down"></i></summary><ul><li>9.–12. sınıf öğrencileri ve mezunlar.</li></ul></details>
+        </div>
+      </div>
+    </div>`;
+  prefill = []; prefillLevel = null;
+  return html;
+}
+function bindContact(){
+  const f = $('#applyForm');
+  const save = () => store.set('draft', { courses:$$('[name=course]:checked').map(x=>x.value), name:$('#f_name').value, phone:$('#f_phone').value, grade:$('#f_grade').value, format:$('#f_format').value, time:$('#f_time').value, msg:$('#f_msg').value });
+  f.addEventListener('input', save); f.addEventListener('change', save);
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const courses = $$('[name=course]:checked').map(x=>x.value), name = $('#f_name').value.trim(), phone = $('#f_phone').value.replace(/\D/g,'');
+    $('#e_course').hidden = courses.length > 0; $('#e_name').hidden = name.length > 1; $('#e_phone').hidden = phone.length >= 10;
+    if (!courses.length || name.length < 2 || phone.length < 10){ toast('Eksik bilgi var', 'Kırmızı ile işaretli alanları kontrol et.'); return; }
+    const sel = courses.map(c=>FORM_OPTS.find(o=>o[0]===c)[1]).join(', ');
+    const text = `Merhaba Halime Hoca, Hakademi üzerinden ders talebi:\n• Ad: ${name}\n• Telefon: ${$('#f_phone').value}\n• Ders: ${sel}\n• Sınıf / durum: ${$('#f_grade').value}\n• Biçim: ${$('#f_format').value}\n• Zaman: ${$('#f_time').value}${$('#f_msg').value.trim()?`\n• Not: ${$('#f_msg').value.trim()}`:''}`;
+    $('#applyResult').innerHTML = `<div class="feedback ok"><i data-lucide="circle-check"></i><div style="min-width:0"><b>Başvurun hazır, ${esc(name.split(' ')[0])}!</b><p style="margin-top:4px;font-size:14px">${esc(sel)}. Talebini iletmek için aşağıdaki düğmelerden birine dokun; mesaj otomatik doldurulur.</p>
+      <div class="row g8" style="margin-top:10px"><a class="btn btn-emerald btn-sm" href="${WA}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>WhatsApp ile Gönder</a><a class="btn btn-ghost btn-sm" href="mailto:${MAIL}?subject=${encodeURIComponent('Ders talebi: '+sel)}&body=${encodeURIComponent(text)}"><i data-lucide="mail"></i>E-posta ile Gönder</a></div>
+      <p class="muted" style="font-size:12px;margin-top:8px">Düğmeler açılmazsa mesajı ${PHONE} numarasına veya ${MAIL} adresine iletebilirsin.</p></div></div>`;
+    icons(); toast('Başvurun oluşturuldu', `${sel} talebin hazır.`);
+  });
+}
+
+$('#planBtn').onclick = () => { if (current !== 'anasayfa') render('anasayfa'); setTimeout(() => $('#planSec') && $('#planSec').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}), 60); };
+
+/* ---------- Mobil çekmece ---------- */
+function openDrawer(){
+  const g = (go, ic, l, extra='') => `<button class="di" data-go="${go}" ${extra}><i data-lucide="${ic}"></i>${l}</button>`;
+  const s = (go, l, extra) => `<button class="di sub" data-go="${go}" ${extra}>${l}</button>`;
+  $('#drawerRoot').innerHTML = `<div class="drawer-bg" id="dbg"></div><nav class="drawer" aria-label="Mobil menü">
+    <div class="dh"><span class="hand" style="font-size:1.5rem">menü</span><button class="btn btn-ghost btn-sm" id="dclose" aria-label="Menüyü kapat"><i data-lucide="x"></i></button></div>
+    ${g('anasayfa','house','Ana Sayfa')}
+    ${g('egitimler','book-open','Dersler')}${FOUR.map(([k,lv])=>s('egitimler',COURSES[k].levels[lv].label,`data-course="${k}" data-lv="${lv}"`)).join('')}
+    ${g('deneme','flask-conical','Deneme Alanı')}${s('deneme','Biyoloji Testi','data-tab="bio"')}${s('deneme','Matematik Testi','data-tab="matq"')}${s('deneme','Net Hesapla','data-tab="net"')}${s('deneme','Kavram Kartları','data-tab="cards"')}${s('deneme','Denklem ve Grafik Aracı','data-tab="mat"')}
+    ${g('hakkinda','user-round','Hakkımda','data-about="halime"')}
+    ${g('gizlilik','shield-check','Gizlilik ve KVKK')}
+    ${g('iletisim','phone','İletişim')}
+    <div style="padding:18px 20px" class="stack g4"><b style="font-family:var(--f-display);font-size:1.2rem;user-select:all">${PHONE}</b><span class="muted" style="user-select:all;overflow-wrap:anywhere">${MAIL}</span></div>
+  </nav>`;
+  icons(); $('#dbg').onclick = closeDrawer; $('#dclose').onclick = closeDrawer;
+}
+function closeDrawer(){ $('#drawerRoot').innerHTML = ''; }
+$('#burger').onclick = openDrawer;
+
+/* ---------- Başlat ---------- */
+const startView = location.hash.slice(1);
+render(VIEWS.includes(startView) ? startView : 'anasayfa');
+}
+</script>
+</body></html>
